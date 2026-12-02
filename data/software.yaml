@@ -577,3 +577,12 @@
   docs: https://cttir.github.io/equilibria/
   logo: ''
 
+
+- name: reviewStudioR
+  status: draft
+  category: "R Packages"
+  group: "Evidence & discovery"
+  description: "R client and Shiny workbench for traceable classical and recursive evidence-review workflows, with versioned snapshots and source-linked decisions."
+  github: https://github.com/CTTIR/reviewStudioR
+  docs: https://cttir.github.io/reviewStudioR/
+  logo: /website/images/hex/reviewStudioR.svg
