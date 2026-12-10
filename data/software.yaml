@@ -54,7 +54,7 @@
   status: usable
   category: "R Packages"
   group: "Clinical science"
-  description: "CT and MRI analysis in traumatic brain injury research and teaching: CT scores, haematoma volume, midline shift, reader agreement, segmentation tool wrappers and synthetic head CT phantoms."
+  description: "CT and MRI analysis in traumatic brain injury research and teaching: CT scores, haematoma volume, midline shift, skull stripping, registration of follow-up scans with lesion change maps, reader agreement, DICOM tools and synthetic head CT phantoms."
   github: https://github.com/CTTIR/tbimagR
   docs: https://cttir.github.io/tbimagR/
   logo: /website/images/hex/tbimagR.svg
