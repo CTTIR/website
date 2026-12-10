@@ -50,6 +50,15 @@
   docs: https://cttir.github.io/scimagR/
   logo: /website/images/hex/scimagR.svg
   logo_dark: /website/images/hex/scimagR-dark.svg
+- name: tbimagR
+  status: usable
+  category: "R Packages"
+  group: "Clinical science"
+  description: "CT and MRI analysis in traumatic brain injury research and teaching: CT scores, haematoma volume, midline shift, reader agreement, segmentation tool wrappers and synthetic head CT phantoms."
+  github: https://github.com/CTTIR/tbimagR
+  docs: https://cttir.github.io/tbimagR/
+  logo: /website/images/hex/tbimagR.svg
+  logo_dark: /website/images/hex/tbimagR-dark.svg
 - name: segmantR
   status: usable
   category: "R Packages"
