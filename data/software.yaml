@@ -222,6 +222,7 @@
   doi_status: registered
   docs: https://cttir.github.io/qviewparsR/
   zenodo: https://doi.org/10.5281/zenodo.21395352
+  cran_doi: https://doi.org/10.32614/CRAN.package.qviewparsR
   logo: /website/images/hex/qviewparsR.svg
   logo_dark: /website/images/hex/qviewparsR-dark.svg
 
