@@ -10,7 +10,7 @@
 - name: phenoloom
   status: usable
   category: "R Packages"
-  group: "Spatial biology"
+  group: "Microscopy"
   description: "Suite package for CTTIR spatial biology, bringing together segmantR, cellspecR, gatekeepR and phenoscapR."
   github: https://github.com/CTTIR/phenoloom
   docs: https://github.com/CTTIR/phenoloom#readme
@@ -20,7 +20,7 @@
 - name: cellreportR
   status: usable
   category: "R Packages"
-  group: "Spatial biology"
+  group: "Microscopy"
   description: "Statistical analysis and audit-ready reporting pipeline for routine cell-culture diagnostics with microscopic evaluation."
   github: https://github.com/CTTIR/cellreportR
   doi: 10.5281/zenodo.21889928
@@ -31,7 +31,7 @@
 - name: phenoscapR
   status: usable
   category: "R Packages"
-  group: "Spatial biology"
+  group: "Microscopy"
   description: "Reading, QC, phenotyping, spatial statistics, and visualisation of single-cell spatial biology data from multiplexed imaging platforms."
   github: https://github.com/CTTIR/phenoscapR
   doi: 10.5281/zenodo.21889952
@@ -42,7 +42,7 @@
 - name: scimagR
   status: usable
   category: "R Packages"
-  group: "Clinical science"
+  group: "DICOM Imaging"
   description: "End-to-end R pipeline for longitudinal MRI and CT analysis in spinal-cord injury research (wraps Spinal Cord Toolbox, dcm2niix, pydicom)."
   github: https://github.com/CTTIR/scimagR
   doi: 10.5281/zenodo.21889958
@@ -53,7 +53,7 @@
 - name: tbimagR
   status: usable
   category: "R Packages"
-  group: "Clinical science"
+  group: "DICOM Imaging"
   description: "CT and MRI analysis in traumatic brain injury research and teaching: CT scores, haematoma volume, midline shift, skull stripping, registration of follow-up scans with lesion change maps, reader agreement, DICOM tools and synthetic head CT phantoms."
   github: https://github.com/CTTIR/tbimagR
   docs: https://cttir.github.io/tbimagR/
@@ -62,7 +62,7 @@
 - name: segmantR
   status: usable
   category: "R Packages"
-  group: "Spatial biology"
+  group: "Microscopy"
   description: "Cell segmentation, annotation and mask correction for histology and multiplexed tissue imaging with human-in-the-loop training — classical methods plus Cellpose, StarDist, and Mesmer."
   github: https://github.com/CTTIR/segmantR
   doi: 10.5281/zenodo.21889962
@@ -204,7 +204,7 @@
 - name: pressR
   status: usable
   category: "R Packages"
-  group: "Clinical science"
+  group: "Pressure Analysis"
   description: "Parsing, analysis, and visualisation of capacitive pressure-distribution data — insoles, saddles (equine and bicycle), seating, and barefoot pedography."
   github: https://github.com/CTTIR/pressR
   doi: 10.5281/zenodo.21889954
@@ -329,7 +329,7 @@
 - name: bloodspottR
   status: draft
   category: "R Packages"
-  group: "Spatial biology"
+  group: "Microscopy"
   description: "Experimental package for calibrated histology burden measurements, traceable review, reporting and Shiny exploration of saved results; native whole-slide inference and portable DNN training are not yet qualified end to end."
   github: https://github.com/CTTIR/bloodspottR
   docs: ""
@@ -339,7 +339,7 @@
 - name: cellspecR
   status: usable
   category: "R Packages"
-  group: "Spatial biology"
+  group: "Microscopy"
   description: "1.0.0 release candidate defining the cellspec table contract for segmented cells: import, validation, signal policies and integrity-checked exchange. External fixture comparisons and CRAN submission remain pending."
   github: https://github.com/CTTIR/cellspecR
   docs: ""
@@ -349,7 +349,7 @@
 - name: gatekeepR
   status: usable
   category: "R Packages"
-  group: "Spatial biology"
+  group: "Microscopy"
   description: "1.0.0 release candidate for marker callability, thresholds, phenotype classification and Shiny review, with immutable snapshots and verifiable exports; preparation for first CRAN submission is ongoing."
   github: https://github.com/CTTIR/gatekeepR
   docs: ""
@@ -359,7 +359,7 @@
 - name: mssrscopR
   status: usable
   category: "R Packages"
-  group: "Spatial biology"
+  group: "Microscopy"
   description: "Single-frame mean-shift super-resolution (MSSR) structure maps."
   github: https://github.com/CTTIR/mssrscopR
   docs: https://cttir.github.io/mssrscopR/
@@ -379,7 +379,7 @@
 - name: qupflowR
   status: draft
   category: "R Packages"
-  group: "Spatial biology"
+  group: "Microscopy"
   description: "Experimental R foundations for a planned QuPath interface: protocol helpers, synthetic contract fixtures and pinned external-method execution. Live bridge, interactive app and workflow engine remain planned."
   github: https://github.com/CTTIR/qupflowR
   docs: ""
@@ -547,7 +547,7 @@
 - name: gaitR
   status: draft
   category: R Packages
-  group: Gait & movement
+  group: "Gait Analysis"
   description: 'Experimental clinical gait analysis in R: motion-capture and pose-estimation import, gait
     events and cycles, joint curves, force plates, spatiotemporal measures and interactive 3D inspection.'
   github: https://github.com/CTTIR/gaitR
@@ -557,7 +557,7 @@
 - name: thoraximagR
   status: draft
   category: R Packages
-  group: Clinical science
+  group: "DICOM Imaging"
   description: 'Research and teaching tools for thoracic injury analysis: chest CT measurements, lung
     aeration, injury volumes, rib fracture patterns, published scores and synthetic CT examples.'
   github: https://github.com/CTTIR/thoraximagR
