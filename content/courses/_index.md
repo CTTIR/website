@@ -5,7 +5,7 @@ description = "Courses from CTTIR: biostatistics in R, clinical data science and
 
 Structured courses that start from first principles and go well beyond the basics. Sources: [CTTIR/courses](https://github.com/CTTIR/courses), [CTTIR/clinical-data-science-in-r-course](https://github.com/CTTIR/clinical-data-science-in-r-course) and [CTTIR/equilibria](https://github.com/CTTIR/equilibria). Content and code licences are stated alongside each resource and in its repository.
 
-## R Course
+## R Courses
 
 A four-part biostatistics curriculum, taught with R. Site: <https://cttir.github.io/courses/>.
 
@@ -18,15 +18,15 @@ A four-part biostatistics curriculum, taught with R. Site: <https://cttir.github
 </tbody>
 </table>
 
-## Clinical Data Science Course
+## Clinical Data Science
 
-[Clinical Data Science in R · Course](https://cttir.github.io/clinical-data-science-in-r-course/) — eight workshops on clinical AI and translational trauma research (diagnostic accuracy, grouped validation, longitudinal and mechanistic models, simulation, regulation, data protection and incident response), each with an R lab on synthetic data. It follows the four-stage progression of the biostatistics curriculum above.
+[Clinical Data Science](https://cttir.github.io/clinical-data-science-in-r-course/) — eight workshops on clinical AI and translational trauma research (diagnostic accuracy, grouped validation, longitudinal and mechanistic models, simulation, regulation, data protection and incident response), each with an R lab on synthetic data. It follows the four-stage progression of the biostatistics curriculum above.
 
 Source: [CTTIR/clinical-data-science-in-r-course](https://github.com/CTTIR/clinical-data-science-in-r-course). Course text, tables and figures are licensed under CC BY 4.0; code is MIT-licensed.
 
-## Game Theory Course
+## Game Theory in R
 
-[#equilibria](https://cttir.github.io/equilibria/) — tutorials on game theory, decision-making, simulation, AI/ML and the data behind them, with runnable R examples, arranged in four courses of eight topic areas each.
+[Game Theory in R](https://cttir.github.io/equilibria/) — tutorials on game theory, decision-making, simulation, AI/ML and the data behind them, with runnable R examples, arranged in four courses of eight topic areas each.
 
 <table class="cttir-toc">
 <tbody>

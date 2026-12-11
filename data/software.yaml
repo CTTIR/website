@@ -315,14 +315,6 @@
   logo_dark: /website/images/hex/metadata-mender-dark.svg
 
 # ── Applications (square placeholder) ──────────────────────────────────────
-- name: pwa-quest
-  status: usable
-  category: "Applications"
-  description: "Offline-first Progressive Web App for collecting questionnaire responses in research and field settings — exports sessions as QR codes or CSV / XLSX / TXT / XML."
-  github: https://github.com/CTTIR/pwa-quest
-  docs: ""
-  logo: /website/images/hex/pwa-quest.svg
-  logo_dark: /website/images/hex/pwa-quest-dark.svg
 - name: shinylaunchR
   status: usable
   category: "Applications"
@@ -376,7 +368,7 @@
 
 - name: brainwritR
   status: usable
-  category: "R Packages"
+  category: "Applications"
   group: "Consensus & ideation"
   description: "Development R/Shiny application for classroom brainwriting, with timed rounds, QR-code participation, SQLite persistence, mobile reconnect support and German, English and French interfaces."
   github: https://github.com/CTTIR/brainwritR
@@ -449,7 +441,7 @@
 
 - name: delphyR
   status: draft
-  category: "R Packages"
+  category: "Applications"
   group: "Consensus & ideation"
   description: Delphi-study platform with R analysis packages, a multilingual Shiny
     interface and PostgreSQL workflows; synthetic development examples, not a production
@@ -510,7 +502,7 @@
   docs: https://cttir.github.io/strategy-in-r/
   logo: ''
 
-- name: R Course
+- name: R Courses
   status: usable
   category: Courses
   description: A four-course biostatistics programme in R and Quarto, from the scientific
@@ -521,7 +513,7 @@
   docs: https://cttir.github.io/courses/
   logo: ''
 
-- name: Clinical Data Science Course
+- name: Clinical Data Science
   status: usable
   category: Courses
   description: 'Clinical Data Science in R: eight workshops (32 teaching units) on clinical
@@ -532,7 +524,7 @@
   docs: https://cttir.github.io/clinical-data-science-in-r-course/
   logo: ''
 
-- name: Game Theory Course
+- name: Game Theory in R
   status: draft
   category: Courses
   description: '#equilibria: tutorials on game theory, decision-making, simulation and
@@ -572,22 +564,6 @@
   docs: https://cttir.github.io/thoraximagR/
   logo: /website/images/hex/thoraximagR.svg
   logo_dark: /website/images/hex/thoraximagR-dark.svg
-- name: pwa-container
-  status: draft
-  category: Applications
-  description: Self-hosted container for survey PWAs and other web apps, with one subdomain per app, offline-tolerant
-    collection, protected results and administration.
-  github: https://github.com/CTTIR/pwa-container
-  docs: https://github.com/CTTIR/pwa-container#readme
-  logo: ''
-- name: researchD
-  status: draft
-  category: Applications
-  description: Self-hosted academic literature and signal surveillance server, with an R pipeline, browser
-    dashboard, scheduled searches and a token-authenticated API.
-  github: https://github.com/CTTIR/researchD
-  docs: https://github.com/CTTIR/researchD#readme
-  logo: ''
 - name: ressources
   status: usable
   category: Resources
@@ -595,36 +571,4 @@
     and teaching.
   github: https://github.com/CTTIR/ressources
   docs: https://cttir.github.io/ressources/
-  logo: ''
-- name: cttiR-model
-  status: draft
-  category: Infrastructure
-  description: Experimental CPU-first tooling for versioned research resources, local services and evaluation;
-    model training and release remain deferred.
-  github: https://github.com/CTTIR/cttiR-model
-  docs: https://github.com/CTTIR/cttiR-model#readme
-  logo: ''
-- name: .github
-  status: usable
-  category: Infrastructure
-  description: Organisation profile, contribution and security guidance, shared R package workflows and
-    visual identity resources.
-  github: https://github.com/CTTIR/.github
-  docs: https://github.com/CTTIR/.github#readme
-  logo: ''
-- name: R-universe
-  status: usable
-  category: Infrastructure
-  description: Package-registry configuration for CTTIR r-universe builds; consult the registry for current
-    package and build availability.
-  github: https://github.com/CTTIR/cttir.r-universe.dev
-  docs: https://cttir.r-universe.dev/
-  logo: ''
-- name: website
-  status: usable
-  category: Infrastructure
-  description: Hugo source, public repository catalogue and publishing workflow for the CTTIR organisation
-    website.
-  github: https://github.com/CTTIR/website
-  docs: https://cttir.github.io/website/
   logo: ''

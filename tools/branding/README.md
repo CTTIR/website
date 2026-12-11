@@ -30,7 +30,7 @@ overrides keep the topic colours with the CTTIR gold border, copied from
 each repository's `man/figures/logo-with-name.svg` and
 `logo-with-name-dark.svg`.
 
-argus-one, attaclone-dedup, metadata-mender, pwa-quest and shinylaunchR are
+argus-one, attaclone-dedup, metadata-mender and shinylaunchR are
 not R packages and use square logos in the wine apps family; their overrides
 are copied from each repository's `assets/branding/logo-with-name.svg` and
 `logo-with-name-dark.svg`. lstparsR (Clinical-Pharmacy-Saarland-University)

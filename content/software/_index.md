@@ -1,7 +1,7 @@
 +++
 title = "Software"
 description = "Open-source software from the CTTIR group"
-intro = "Packages, applications, learning resources and infrastructure from all 59 public CTTIR repositories, checked on 11 December 2026, plus the externally maintained lstparsR companion. Public availability does not imply a stable release or scientific validation."
+intro = "Public packages, applications and learning resources from CTTIR, checked on 11 December 2026, plus the externally maintained lstparsR companion. Public availability does not imply a stable release or scientific validation."
 +++
 
 ## Previously catalogued DOI records

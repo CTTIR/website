@@ -74,13 +74,14 @@ The About page includes a repository/tag graph below Scope. Its Hugo shortcode
 reads `data/software.yaml` (public CTTIR repositories only), project membership
 from `data/projects.yaml`, and proposed workflow membership from
 `data/workflows.yaml`. Add cross-cutting topics in `data/repository_tags.yaml`.
-The catalogue covers all 59 public CTTIR repositories as checked on 11 December
-2026, plus the externally maintained lstparsR companion. Update it alongside the
+The catalogue presents public CTTIR software and learning resources, plus the
+externally maintained lstparsR companion. Infrastructure repositories are omitted
+from the catalogue and repository graph. Update it alongside the
 [organisation profile](https://github.com/CTTIR/.github/blob/main/profile/README.md)
 when public repositories are added or visibility changes. Check the public GitHub
-repository inventory, including teaching resources and infrastructure; private
+repository inventory for software and teaching resources; private
 repositories and private project identifiers must not be included. Remove stale
-cards, About-page links, workflow references, metadata and artwork together. All repositories remain
+cards, About-page links, workflow references, metadata and artwork together. All catalogued repositories remain
 visible by default, including those without project or workflow assignments.
 
 Checkboxes choose which tag families form graph groups. Separate facet filters

@@ -58,9 +58,8 @@ work; a released CTTIR-trained model is not implied.
   tools for recorded movement and gait analysis.
 - **Data access and research services.** Parsers such as
   [qviewparsR](https://github.com/CTTIR/qviewparsR) turn specialised data into
-  reusable R objects. [researchD](https://github.com/CTTIR/researchD) supports
-  academic literature surveillance, while [revstudR](https://github.com/CTTIR/revstudR)
-  provides a workbench for traceable evidence reviews.
+  reusable R objects. [revstudR](https://github.com/CTTIR/revstudR) provides a
+  workbench for traceable evidence reviews.
 - **Teaching and shared resources.** A four-course biostatistics curriculum,
   practical tutorials and curated method references support the use and critical
   appraisal of these tools. Explore the [tutorials](../tutorials/), [books](../books/), [courses](../courses/)
