@@ -578,8 +578,9 @@
   status: usable
   category: R Packages
   group: "DICOM Imaging"
-  description: 'Ultrasound collection, calibrated DICOM measurements, Doppler signal-area analysis,
-    cine summaries, participant-grouped validation and spatial 3D reconstruction for trauma and orthopaedic research.'
+  description: 'Calibrated ultrasound research from collection to 3D reconstruction: compartment-perfusion
+    measurements, muscle and soft-tissue ROIs, Doppler and cine analysis, eFAST records and participant-grouped
+    validation, with six worked tutorials and openly licensed DICOM examples.'
   github: https://github.com/CTTIR/sonographR
   docs: https://cttir.github.io/sonographR/
   logo: /website/images/hex/sonographR.svg

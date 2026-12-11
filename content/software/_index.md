@@ -4,6 +4,27 @@ description = "Open-source software from the CTTIR group"
 intro = "Public packages, applications and learning resources from CTTIR, checked on 11 December 2026, plus the externally maintained lstparsR companion. Public availability does not imply a stable release or scientific validation."
 +++
 
+## Ultrasound research with sonographR
+
+[sonographR](https://cttir.github.io/sonographR/) connects acquisition records,
+region-calibrated DICOM measurements, Doppler signal area, cine analysis and
+spatial 3D reconstruction for trauma and orthopaedic research. It belongs to
+the **DICOM Imaging** group above.
+
+Start with the [getting-started tutorial](https://cttir.github.io/sonographR/articles/getting-started.html),
+then follow the [compartment-perfusion case study](https://cttir.github.io/sonographR/articles/compartment-perfusion.html)
+or the [3D reconstruction and export tutorial](https://cttir.github.io/sonographR/articles/reconstruction.html).
+The [open-data walkthrough](https://cttir.github.io/sonographR/articles/open-data-validation.html)
+includes real DICOM examples, source licences, download verification and an
+interactive synthetic 3D surface.
+
+Version 0.1.0 includes six offline vignettes and was checked against 18 DICOM
+objects from three licensed collections. The
+[release evidence](https://github.com/CTTIR/sonographR/blob/main/validation/README.md)
+records the independent pixel, selected spacing and timing comparisons, 184
+passing test assertions, and the CRAN submission checks. The package is usable
+research software; it has not been submitted to CRAN or clinically validated.
+
 ## Previously catalogued DOI records
 
 The version and identifier records below are historical catalogue entries, not
