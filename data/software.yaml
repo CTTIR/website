@@ -573,3 +573,14 @@
   github: https://github.com/CTTIR/ressources
   docs: https://cttir.github.io/ressources/
   logo: ''
+
+- name: sonographR
+  status: usable
+  category: R Packages
+  group: "DICOM Imaging"
+  description: 'Ultrasound collection, calibrated DICOM measurements, Doppler signal-area analysis,
+    cine summaries, participant-grouped validation and spatial 3D reconstruction for trauma and orthopaedic research.'
+  github: https://github.com/CTTIR/sonographR
+  docs: https://cttir.github.io/sonographR/
+  logo: /website/images/hex/sonographR.svg
+  logo_dark: /website/images/hex/sonographR-dark.svg
