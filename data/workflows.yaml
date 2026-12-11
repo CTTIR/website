@@ -96,9 +96,9 @@
   status: "Coming soon"
   research_question: "Under what conditions do CTTIR analysis methods recover known signal, and how do they compare to standard alternatives?"
   description: "Benchmarking workflow that generates synthetic datasets with known ground truth, runs matched analyses across CTTIR and reference methods, and quantifies recovery, calibration, and failure modes. Designed as a methods-paper companion template."
-  featured_packages: [dynasimR, songR, bambamR, reflowR]
+  featured_packages: [songR, bambamR, reflowR]
   learn:
-    - "Configuring synthetic scenarios with dynasimR (effect sizes, noise, confounding)"
+    - "Configuring synthetic scenarios (effect sizes, noise, confounding)"
     - "Running matched analyses across methods on identical inputs"
     - "Quantifying recovery, calibration, and false-discovery behavior"
     - "Producing a benchmark report site with reflowR themes"
@@ -149,18 +149,6 @@
     - cttiR
     - reflowR
     - themakR
-
-- name: "Systems and Simulation — dynasimR, sandtablR and shieldR"
-  slug: systems-simulation
-  hidden: true
-  weight: 120
-  status: "Coming soon"
-  research_question: "How can dynamic models and simulated scenarios be explored before real data exist?"
-  description: "Dynamic state models with dynasimR, synthetic patient flows with sandtablR and disrupted logistics chains with shieldR, each run on synthetic scenarios and visualised."
-  featured_packages:
-    - dynasimR
-    - sandtablR
-    - shieldR
 
 - name: "Spatial Tissue Phenotyping — From Images to Cell Neighbourhoods"
   slug: spatial-tissue-phenotyping

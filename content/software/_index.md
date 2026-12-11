@@ -1,7 +1,7 @@
 +++
 title = "Software"
 description = "Open-source software from the CTTIR group"
-intro = "Packages, applications and learning resources from CTTIR. All CTTIR R packages listed as of 3 November 2026; infercalcR and infereportR are not public yet. Public availability does not imply a stable release or scientific validation."
+intro = "Packages, applications, learning resources and infrastructure from all 59 public CTTIR repositories, checked on 11 December 2026, plus the externally maintained lstparsR companion. Public availability does not imply a stable release or scientific validation."
 +++
 
 ## Previously catalogued DOI records
@@ -18,7 +18,6 @@ are listed in the cards above.
 | [bambamR](https://github.com/CTTIR/bambamR) | End-to-end RNA-seq processing from FASTQ to publication-ready plots | 0.1.0 | [10.5281/zenodo.21889924](https://doi.org/10.5281/zenodo.21889924) | **DOI reserved — pending publication** |
 | [cellreportR](https://github.com/CTTIR/cellreportR) | Analysis and reporting for cell culture microscopy assays | 0.1.0 | [10.5281/zenodo.21889928](https://doi.org/10.5281/zenodo.21889928) | **DOI reserved — pending publication** |
 | [cuvis.r](https://github.com/CTTIR/cuvis.r) | R bindings for the Cubert CUVIS hyperspectral SDK | 0.1.0 | [10.5281/zenodo.21889930](https://doi.org/10.5281/zenodo.21889930) | **DOI reserved — pending publication** |
-| [dynasimR](https://github.com/CTTIR/dynasimR) | Analysis and visualisation of agent-based and discrete-event simulation output | 0.1.0 | [10.5281/zenodo.21889932](https://doi.org/10.5281/zenodo.21889932) | **DOI reserved — pending publication** |
 | [harbouR](https://github.com/CTTIR/harbouR) | R client for self-hosted SeaTable servers and data files | 0.1.0 | [10.5281/zenodo.21889936](https://doi.org/10.5281/zenodo.21889936) | **DOI reserved — pending publication** |
 | [hexmakR](https://github.com/CTTIR/hexmakR) | Interactive hex sticker generator for R packages | 0.1.0 | [10.5281/zenodo.21889938](https://doi.org/10.5281/zenodo.21889938) | **DOI reserved — pending publication** |
 | [hyperannotatR](https://github.com/CTTIR/hyperannotatR) (formerly annotatR) | Multi-layer region-of-interest annotation for images and spectral cubes | 0.1.0 | [10.5281/zenodo.21889921](https://doi.org/10.5281/zenodo.21889921) | **DOI reserved — pending publication** |

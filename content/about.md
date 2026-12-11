@@ -46,15 +46,21 @@ work; a released CTTIR-trained model is not implied.
   ([phenoscapR](https://github.com/CTTIR/phenoscapR)), molecular pathology
   ([molpathR](https://github.com/CTTIR/molpathR)) and hyperspectral analysis
   ([hyperspectR](https://github.com/CTTIR/hyperspectR)).
-- **Inference and simulation.** [inferguidR](https://github.com/CTTIR/inferguidR)
-  supports guided statistical analysis; [sandtablR](https://github.com/CTTIR/sandtablR)
-  explores synthetic patient flows; [shieldR](https://github.com/CTTIR/shieldR)
-  studies abstract logistics chains with changing item specifications and
-  dynamic disruptions.
+- **Statistical inference and reporting.** [inferguidR](https://github.com/CTTIR/inferguidR)
+  supports guided statistical analysis, [infercalcR](https://github.com/CTTIR/infercalcR)
+  provides statistical procedures and diagnostic calculations, and
+  [infereportR](https://github.com/CTTIR/infereportR) turns finalised results into
+  tables, text and plot annotations.
+- **Injury imaging and movement.** [scimagR](https://github.com/CTTIR/scimagR),
+  [tbimagR](https://github.com/CTTIR/tbimagR) and
+  [thoraximagR](https://github.com/CTTIR/thoraximagR) support spinal-cord, brain
+  and thoracic injury research; [gaitR](https://github.com/CTTIR/gaitR) provides
+  tools for recorded movement and gait analysis.
 - **Data access and research services.** Parsers such as
   [qviewparsR](https://github.com/CTTIR/qviewparsR) turn specialised data into
-  reusable R objects. [researchR](https://github.com/CTTIR/researchR) is an R
-  client for academic literature surveillance.
+  reusable R objects. [researchD](https://github.com/CTTIR/researchD) supports
+  academic literature surveillance, while [revstudR](https://github.com/CTTIR/revstudR)
+  provides a workbench for traceable evidence reviews.
 - **Teaching and shared resources.** A four-course biostatistics curriculum,
   practical tutorials and curated method references support the use and critical
   appraisal of these tools. Explore the [tutorials](../tutorials/), [books](../books/), [courses](../courses/)

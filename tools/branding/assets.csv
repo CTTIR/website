@@ -21,8 +21,6 @@ cuvis.r,lockup-dark.svg,static/images/hex/cuvis.r-dark.svg
 cuvis.r,lockup.svg,static/images/hex/cuvis.r.svg
 delphyr,lockup-dark.svg,static/images/hex/delphyr-dark.svg
 delphyr,lockup.svg,static/images/hex/delphyr.svg
-dynasimR,lockup-dark.svg,static/images/hex/dynasimR-dark.svg
-dynasimR,lockup.svg,static/images/hex/dynasimR.svg
 gatekeepR,lockup-dark.svg,static/images/hex/gatekeepR-dark.svg
 gatekeepR,lockup.svg,static/images/hex/gatekeepR.svg
 harbouR,lockup-dark.svg,static/images/hex/harbouR-dark.svg
@@ -63,10 +61,6 @@ qviewparsR,lockup-dark.svg,static/images/hex/qviewparsR-dark.svg
 qviewparsR,lockup.svg,static/images/hex/qviewparsR.svg
 reflowR,lockup-dark.svg,static/images/hex/reflowR-dark.svg
 reflowR,lockup.svg,static/images/hex/reflowR.svg
-researchR,lockup-dark.svg,static/images/hex/researchR-dark.svg
-researchR,lockup.svg,static/images/hex/researchR.svg
-sandtablR,lockup-dark.svg,static/images/hex/sandtablR-dark.svg
-sandtablR,lockup.svg,static/images/hex/sandtablR.svg
 scimagR,lockup-dark.svg,static/images/hex/scimagR-dark.svg
 scimagR,lockup.svg,static/images/hex/scimagR.svg
 tbimagR,lockup-dark.svg,static/images/hex/tbimagR-dark.svg
@@ -75,8 +69,6 @@ scimapR,lockup-dark.svg,static/images/hex/scimapR-dark.svg
 scimapR,lockup.svg,static/images/hex/scimapR.svg
 segmantR,lockup-dark.svg,static/images/hex/segmantR-dark.svg
 segmantR,lockup.svg,static/images/hex/segmantR.svg
-shieldR,lockup-dark.svg,static/images/hex/shieldR-dark.svg
-shieldR,lockup.svg,static/images/hex/shieldR.svg
 shinylaunchR,lockup-dark.svg,static/images/hex/shinylaunchR-dark.svg
 shinylaunchR,lockup.svg,static/images/hex/shinylaunchR.svg
 songR,lockup-dark.svg,static/images/hex/songR-dark.svg
@@ -87,11 +79,13 @@ themakR,lockup-dark.svg,static/images/hex/themakR-dark.svg
 themakR,lockup.svg,static/images/hex/themakR.svg
 tivis.r,lockup-dark.svg,static/images/hex/tivis.r-dark.svg
 tivis.r,lockup.svg,static/images/hex/tivis.r.svg
-zhncommandR,lockup-dark.svg,static/images/hex/zhncommandR-dark.svg
-zhncommandR,lockup.svg,static/images/hex/zhncommandR.svg
 lstparsR,lockup-dark.svg,static/images/hex/lstparsR-dark.svg
 lstparsR,lockup.svg,static/images/hex/lstparsR.svg
 infercalcR,lockup-dark.svg,static/images/hex/infercalcR-dark.svg
 infercalcR,lockup.svg,static/images/hex/infercalcR.svg
 infereportR,lockup-dark.svg,static/images/hex/infereportR-dark.svg
 infereportR,lockup.svg,static/images/hex/infereportR.svg
+gaitR,lockup.svg,static/images/hex/gaitR.svg
+gaitR,lockup-dark.svg,static/images/hex/gaitR-dark.svg
+thoraximagR,lockup.svg,static/images/hex/thoraximagR.svg
+thoraximagR,lockup-dark.svg,static/images/hex/thoraximagR-dark.svg

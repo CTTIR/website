@@ -54,7 +54,6 @@
     - { pkg: pressR,      note: "cohort reporting" }
     - { pkg: molpathR,    note: "molecular pathology cohort assembly and interactive exploration" }
     - { pkg: songR,       note: "joint interpretable embeddings across modalities" }
-    - { pkg: dynasimR,    note: "synthetic ground truth for integration benchmarking" }
   workflows:
     - { slug: multimodal-tissue-integration, title: "Multi-Modal Tissue Integration", note: "(flagship)" }
     - { slug: multiplex-protein-cohort,      title: "Multiplex Protein Quantification & Cohort Analysis" }
@@ -70,7 +69,6 @@
   software:
     - { pkg: songR,    note: "SONG dimensionality reduction" }
     - { pkg: bambamR,  note: "RNA-seq pipeline fundamentals" }
-    - { pkg: dynasimR, note: "synthetic ground-truth simulation" }
     - { pkg: reflowR,  note: "reproducible report themes" }
     - { pkg: hexmakR,  note: "package branding utilities" }
   workflows:

@@ -181,6 +181,7 @@ body.colorscheme-dark .cttir-card__logo--placeholder { color: #9a9a9a; }
 .cttir-family--spatial { --cttir-family: #009E73; }
 .cttir-family--omics { --cttir-family: #CC79A7; }
 .cttir-family--clinical { --cttir-family: #D55E00; }
+.cttir-family--gait { --cttir-family: #A4583A; }
 .cttir-family--methods { --cttir-family: #56B4E9; }
 .cttir-family--simulation { --cttir-family: #E69F00; }
 .cttir-family--evidence { --cttir-family: #F0E442; }
@@ -279,6 +280,11 @@ body.colorscheme-dark .cttir-pipeline .cttir-brand-images .cttir-brand-dark { di
   color: var(--cttir-card-muted);
 }
 .cttir-status-legend__key { font-weight: 700; }
+.cttir-status-legend ~ table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
 .cttir-status-legend__item {
   display: inline-flex;
   align-items: center;

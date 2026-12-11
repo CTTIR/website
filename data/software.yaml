@@ -1,4 +1,4 @@
-# Software catalogue. Public repository coverage reconciled on 2026-10-14.
+# Software catalogue. Public repository coverage reconciled on 2026-12-11.
 # Rendered by layouts/software/list.html, grouped by `category` then, for
 # R Packages, sub-grouped by `group` (see the group order in that template).
 # Cards with an empty `logo` fall back to a monochrome, name-inside outline
@@ -225,17 +225,6 @@
   logo: /website/images/hex/qviewparsR.svg
   logo_dark: /website/images/hex/qviewparsR-dark.svg
 
-- name: dynasimR
-  status: usable
-  category: "R Packages"
-  group: "Systems & simulation"
-  description: "Domain-neutral analysis and visualisation layer for discrete-event, agent-based, and node-actor simulation outputs."
-  github: https://github.com/CTTIR/dynasimR
-  doi: 10.5281/zenodo.21889932
-  doi_status: reserved
-  docs: https://cttir.github.io/dynasimR/
-  logo: /website/images/hex/dynasimR.svg
-  logo_dark: /website/images/hex/dynasimR-dark.svg
 - name: scimapR
   status: usable
   category: "R Packages"
@@ -446,28 +435,6 @@
   logo: /website/images/hex/sorenR.svg
   logo_dark: /website/images/hex/sorenR-dark.svg
 
-- name: sandtablR
-  status: draft
-  category: R Packages
-  group: "Systems & simulation"
-  description: Synthetic patient-flow simulation, decision-path analysis and model
-    comparison, with an interactive Shiny workbench.
-  github: https://github.com/CTTIR/sandtablR
-  docs: https://github.com/CTTIR/sandtablR#readme
-  logo: /website/images/hex/sandtablR.svg
-  logo_dark: /website/images/hex/sandtablR-dark.svg
-
-- name: shieldR
-  status: draft
-  category: R Packages
-  group: "Systems & simulation"
-  description: Abstract logistics-chain simulation with time-varying item specifications and dynamic disruptions,
-    with reproducible policy comparisons and a Shiny workbench.
-  github: https://github.com/CTTIR/shieldR
-  docs: https://github.com/CTTIR/shieldR#readme
-  logo: /website/images/hex/shieldR.svg
-  logo_dark: /website/images/hex/shieldR-dark.svg
-
 - name: cttiR
   status: draft
   category: R Packages
@@ -479,17 +446,6 @@
   docs: https://github.com/CTTIR/cttiR#readme
   logo: /website/images/hex/cttiR.svg
   logo_dark: /website/images/hex/cttiR-dark.svg
-
-- name: researchR
-  status: draft
-  category: R Packages
-  group: "Evidence & discovery"
-  description: R client for literature and signal surveillance through a separately
-    deployed server; retrieves records and manages surveillance questions.
-  github: https://github.com/CTTIR/researchR
-  docs: https://github.com/CTTIR/researchR#readme
-  logo: /website/images/hex/researchR.svg
-  logo_dark: /website/images/hex/researchR-dark.svg
 
 - name: delphyR
   status: draft
@@ -595,3 +551,80 @@
   github: https://github.com/CTTIR/revstudR
   docs: https://cttir.github.io/revstudR/
   logo: /website/images/hex/revstudR.svg
+
+- name: gaitR
+  status: draft
+  category: R Packages
+  group: Gait & movement
+  description: 'Experimental clinical gait analysis in R: motion-capture and pose-estimation import, gait
+    events and cycles, joint curves, force plates, spatiotemporal measures and interactive 3D inspection.'
+  github: https://github.com/CTTIR/gaitR
+  docs: https://cttir.github.io/gaitR/
+  logo: /website/images/hex/gaitR.svg
+  logo_dark: /website/images/hex/gaitR-dark.svg
+- name: thoraximagR
+  status: draft
+  category: R Packages
+  group: Clinical science
+  description: 'Research and teaching tools for thoracic injury analysis: chest CT measurements, lung
+    aeration, injury volumes, rib fracture patterns, published scores and synthetic CT examples.'
+  github: https://github.com/CTTIR/thoraximagR
+  docs: https://cttir.github.io/thoraximagR/
+  logo: /website/images/hex/thoraximagR.svg
+  logo_dark: /website/images/hex/thoraximagR-dark.svg
+- name: pwa-container
+  status: draft
+  category: Applications
+  description: Self-hosted container for survey PWAs and other web apps, with one subdomain per app, offline-tolerant
+    collection, protected results and administration.
+  github: https://github.com/CTTIR/pwa-container
+  docs: https://github.com/CTTIR/pwa-container#readme
+  logo: ''
+- name: researchD
+  status: draft
+  category: Applications
+  description: Self-hosted academic literature and signal surveillance server, with an R pipeline, browser
+    dashboard, scheduled searches and a token-authenticated API.
+  github: https://github.com/CTTIR/researchD
+  docs: https://github.com/CTTIR/researchD#readme
+  logo: ''
+- name: ressources
+  status: usable
+  category: Resources
+  description: Shared reference material, topical bibliographies and supporting resources for CTTIR research
+    and teaching.
+  github: https://github.com/CTTIR/ressources
+  docs: https://cttir.github.io/ressources/
+  logo: ''
+- name: cttiR-model
+  status: draft
+  category: Infrastructure
+  description: Experimental CPU-first tooling for versioned research resources, local services and evaluation;
+    model training and release remain deferred.
+  github: https://github.com/CTTIR/cttiR-model
+  docs: https://github.com/CTTIR/cttiR-model#readme
+  logo: ''
+- name: .github
+  status: usable
+  category: Infrastructure
+  description: Organisation profile, contribution and security guidance, shared R package workflows and
+    visual identity resources.
+  github: https://github.com/CTTIR/.github
+  docs: https://github.com/CTTIR/.github#readme
+  logo: ''
+- name: R-universe
+  status: usable
+  category: Infrastructure
+  description: Package-registry configuration for CTTIR r-universe builds; consult the registry for current
+    package and build availability.
+  github: https://github.com/CTTIR/cttir.r-universe.dev
+  docs: https://cttir.r-universe.dev/
+  logo: ''
+- name: website
+  status: usable
+  category: Infrastructure
+  description: Hugo source, public repository catalogue and publishing workflow for the CTTIR organisation
+    website.
+  github: https://github.com/CTTIR/website
+  docs: https://cttir.github.io/website/
+  logo: ''

@@ -42,10 +42,13 @@ brainwritR and delphyR (consensus and ideation, plum) have their own
 families since 3 November 2026. Their hexmakR masters are in the former
 colours, so each repository recolours them and the overrides are copied from
 its rendered `lockup.svg` and `lockup-dark.svg` destinations (see the
-repository's `tools/branding/assets.csv`). infercalcR and infereportR are not
-public yet and have no hexmakR master; their overrides are the
+repository's `tools/branding/assets.csv`). infercalcR and infereportR have no hexmakR master; their overrides are the
 `man/figures/logo.svg` and `logo-dark.svg` that their `tools/branding/render.R`
 draws in R.
+
+gaitR and thoraximagR overrides are copied from the committed
+`man/figures/logo-with-name.svg` and `logo-with-name-dark.svg` in their public
+repositories. gaitR uses the gait and movement family colour.
 
 The landing-page mark and the site icons are the CTTIR institution logo, not a
 package hex, in the same reserved core palette as cttiR. They are rendered in CTTIR/.github by `tools/branding/institution.R`
