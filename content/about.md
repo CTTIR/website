@@ -54,7 +54,9 @@ work; a released CTTIR-trained model is not implied.
 - **Injury imaging and movement.** [scimagR](https://github.com/CTTIR/scimagR),
   [tbimagR](https://github.com/CTTIR/tbimagR) and
   [thoraximagR](https://github.com/CTTIR/thoraximagR) support spinal-cord, brain
-  and thoracic injury research; [gaitR](https://github.com/CTTIR/gaitR) provides
+  and thoracic injury research; [fracimagR](https://github.com/CTTIR/fracimagR)
+  and [vascimagR](https://github.com/CTTIR/vascimagR) extend this to fractures
+  and vascular injury. [gaitR](https://github.com/CTTIR/gaitR) provides
   tools for recorded movement and gait analysis.
 - **Data access and research services.** Parsers such as
   [qviewparsR](https://github.com/CTTIR/qviewparsR) turn specialised data into

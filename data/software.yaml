@@ -51,7 +51,7 @@
   logo: /website/images/hex/scimagR.svg
   logo_dark: /website/images/hex/scimagR-dark.svg
 - name: tbimagR
-  status: usable
+  status: draft
   category: "R Packages"
   group: "DICOM Imaging"
   description: "CT and MRI analysis in traumatic brain injury research and teaching: CT scores, haematoma volume, midline shift, skull stripping, registration of follow-up scans with lesion change maps, reader agreement, DICOM tools and synthetic head CT phantoms."
@@ -565,6 +565,28 @@
   docs: https://cttir.github.io/thoraximagR/
   logo: /website/images/hex/thoraximagR.svg
   logo_dark: /website/images/hex/thoraximagR-dark.svg
+- name: fracimagR
+  status: idea
+  category: R Packages
+  group: "DICOM Imaging"
+  description: 'Fracture imaging for research and teaching: classifications as code (AO/OTA, Genant and
+    others), radiograph geometry from landmarks, CT fragment labelling, gaps and step-offs, vertebral
+    heights, healing measures and synthetic phantoms.'
+  github: https://github.com/CTTIR/fracimagR
+  docs: https://cttir.github.io/fracimagR/
+  logo: /website/images/hex/fracimagR.svg
+  logo_dark: /website/images/hex/fracimagR-dark.svg
+- name: vascimagR
+  status: idea
+  category: R Packages
+  group: "DICOM Imaging"
+  description: 'Vascular injury imaging for research and teaching: CT angiography vessel centrelines,
+    diameters and stenosis, aortic and cerebrovascular injury grades, contrast extravasation and bleeding
+    measures, CT phase detection and synthetic vessel phantoms.'
+  github: https://github.com/CTTIR/vascimagR
+  docs: https://cttir.github.io/vascimagR/
+  logo: /website/images/hex/vascimagR.svg
+  logo_dark: /website/images/hex/vascimagR-dark.svg
 - name: ressources
   status: usable
   category: Resources
@@ -575,7 +597,7 @@
   logo: ''
 
 - name: sonographR
-  status: usable
+  status: draft
   category: R Packages
   group: "DICOM Imaging"
   description: 'Calibrated ultrasound research from collection to 3D reconstruction: compartment-perfusion
