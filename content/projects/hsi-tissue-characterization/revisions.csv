@@ -2,8 +2,8 @@ package,version,commit
 hyperloom,0.3.0.9000,50b34efb998173b95a2e53d60e18cb2b0d49df00
 cuvis.r,0.2.0.9000,30ebce6e484fb4be1df32da86a04c3439cf05a76
 tivis.r,0.2.0,4b245bad7fd998ceff71d82babaae1059e99c987
-hyperspectR,0.3.0,9f275be7b41d189f07d78d471b74ee7a87f881cb
-hyperannotatR,0.4.0,4fcc8c7901b4e5bd3e54dcdc02071863f322d17e
+hyperspectR,0.3.0,12ebde879e6670b5f48d50e8c1b677b178db0182
+hyperannotatR,0.4.0,be40bee11bd27f2cd66edd9ab4f2d95f00af402f
 hyperspectaculR,0.3.0,aa01b57f8fe11a6d06adb655e6d0ff2b1c1673aa
 hypermodR,0.1.0,9243ee45e2483740d0966113771281342c875b5c
 hypervideoR,0.1.0,e46e0ed62185ffc1b9cc6fe2e9a8cbd47f763e5d
