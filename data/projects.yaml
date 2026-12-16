@@ -22,7 +22,7 @@
 - name: "Hyperspectral Imaging"
   slug: hsi
   weight: 10
-  description: "<em>Label-free tissue characterization from spectral signatures.</em> Use hyperloom to read Cubert and TIVITA data, analyse spectral cubes, inspect recorded sequences and visualise the results."
+  description: "<em>Label-free tissue characterization from spectral signatures.</em> Use hyperloom to read Cubert and TIVITA data, inspect video, check masks and prepare grouped models."
   software:
     - pkg: hyperloom
       note: "suite package for CTTIR hyperspectral imaging"
@@ -36,6 +36,14 @@
       note: "spectral visualisation"
     - pkg: hypervideoR
       note: "recorded sequences, source times and quality masks"
+    - pkg: hyperannotatR
+      note: "region annotation and review"
+    - pkg: segmantR
+      note: "segmentation with per-band support"
+    - pkg: qupflowR
+      note: "registered mask exchange"
+    - pkg: hypermodR
+      note: "model preparation and grouped evaluation"
   workflows:
     - slug: hsi-tissue-characterization
       title: "Hyperspectral Tissue Characterization"

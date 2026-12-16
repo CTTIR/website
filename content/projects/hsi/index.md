@@ -1,7 +1,9 @@
 ---
 title: "Hyperspectral Imaging"
 date: 2026-11-02
+lastmod: 2026-12-17T00:15:00+01:00
 question: "Can tissue be characterised from its reflectance spectra alone?"
+suite: hyperloom
 pipeline:
   - label: "Install the suite"
     pkg: hyperloom
@@ -15,12 +17,34 @@ pipeline:
     pkg: hyperspectaculR
   - label: "Inspect spectral sequences and time gaps"
     pkg: hypervideoR
-pipeline_caption: "The five members of hyperloom cover camera files, cube analysis, visualisation and recorded sequences."
+  - label: "Review measurement regions"
+    pkg: hyperannotatR
+  - label: "Check segmentation support"
+    pkg: segmantR
+  - label: "Exchange registered masks"
+    pkg: qupflowR
+  - label: "Prepare grouped evaluation"
+    pkg: hypermodR
+pipeline_caption: "Nine packages connect camera files, cube and video analysis, reviewed masks and model evaluation."
 ---
 
 A hyperspectral camera records many wavelength bands at each pixel. After
 calibration, these measurements can yield reflectance spectra. Install the
-five packages together with `hyperloom`.
+nine members together using [hyperloom](https://cttir.github.io/hyperloom/).
+The complete suite requires R 4.5 or later. In a fresh project with
+`pak` installed, run the following commands.
+
+```r
+pak::pkg_install("CTTIR/hyperloom")
+library(hyperloom)
+hyperloom_status()
+hyperloom_conflicts()
+```
+
+The synthetic examples work without a camera. For actual files verify the
+SDK, wavelength evidence, units and exclusions before comparing sensors.
+
+## Choose a package
 
 - **`tivis.r`** reads Diaspective Vision TIVITA recordings, their acquisition
   metadata and exported parameter images, in pure R.
@@ -36,6 +60,15 @@ five packages together with `hyperloom`.
   device timestamps, gaps and quality evidence alongside each selection.
   A TIVITA scan stays a single observation unless the user supplies a series.
 
+- **[hyperannotatR](https://cttir.github.io/hyperannotatR/)** records
+  regions, revisions and review decisions.
+- **[segmantR](https://cttir.github.io/segmantR/)** uses eligible pixels
+  to segment images while preserving the original frame and grid.
+- **[qupflowR](https://cttir.github.io/qupflowR/)** checks registered
+  masks for lossless exchange on the QuPath grid.
+- **[hypermodR](https://cttir.github.io/hypermodR/)** prepares model
+  inputs and evaluates performance with independent groups.
+
 ## Walkthrough
 
 [Hyperspectral Tissue Characterization](../hsi-tissue-characterization/)
@@ -46,6 +79,7 @@ classifies whole held-out scenes and summarises the result. The
 shows how a missing capture affects a time series under controlled changes in
 illumination. Every figure comes from running the code shown.
 
-Related spectral packages, such as region annotation (`hyperannotatR`) and
-modelling and validation (`hypermodR`), are listed under
-[Spectral imaging](../../software/) on the Software page.
+The [region handoff](../hsi-tissue-characterization/#carry-a-reviewed-region-into-modelling)
+checks a 144-pixel mask against the original signal after exchange. The
+[software catalogue](../../software/) links to installation and reference
+material for each member.

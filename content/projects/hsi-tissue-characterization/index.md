@@ -1,8 +1,10 @@
 ---
 title: "Hyperspectral Tissue Characterization"
 date: 2026-12-16
+lastmod: 2026-12-17T00:15:00+01:00
 question: "Can tissue regions be told apart by their reflectance spectra alone, and which spectral features separate them?"
 data: "Two sources, both synthetic. The example recording bundled with `tivis.r` (12 × 16 pixels, 8 bands at 500–535 nm), a generated cube written in the real TIVITA `SpecCube.dat` layout; and six 60 × 80-pixel tissue scenes simulated in this walkthrough (seeded) on the TIVITA wavelength grid (500–995 nm in 5 nm steps) from the Prahl hemoglobin extinction table that ships with `hyperspectR`. A short spectral sequence adds known illumination changes and one missing frame to the first simulated scene. No patient, cohort or project data."
+suite: hyperloom
 pipeline:
   - label: "Install the suite"
     pkg: hyperloom
@@ -21,50 +23,64 @@ pipeline:
     pkg: hyperspectaculR
   - label: "Replay a sequence and identify a gap"
     pkg: hypervideoR
-packages: [hyperloom, tivis.r, cuvis.r, hyperspectR, hyperspectaculR, hypervideoR]
+  - label: "Draw the measurement region"
+    pkg: hyperannotatR
+  - label: "Check supported pixels"
+    pkg: segmantR
+  - label: "Verify mask exchange"
+    pkg: qupflowR
+  - label: "Preserve frame identity for modelling"
+    pkg: hypermodR
+packages: [hyperloom, tivis.r, cuvis.r, hyperspectR, hyperspectaculR, hypervideoR, hyperannotatR, segmantR, qupflowR, hypermodR]
 ---
 
-A hyperspectral camera records a reflectance spectrum at every pixel. This
-walkthrough follows one path through the CTTIR hyperspectral suite: read a
-recording, preprocess the cube, fit hemoglobin, reduce and classify the
-spectra, and summarise them visually. The tissue scenes are simulated, so the
-right answer is known in advance. That is deliberate: it lets us check what
-each step recovers and where it goes wrong.
+A hyperspectral camera records a spectrum at every pixel. Which features
+distinguish simulated tissue regions, and what happens when a camera
+misses a frame? We can check both answers against known inputs. We will
+also round-trip a region mask and verify that the modelling input still
+refers to the same observation.
 
 
 
 ## Install the suite
 
-`hyperloom` installs the five member packages and their dependencies. It has
-no functions of its own and attaches nothing, so the members are loaded
-directly.
+Start in a fresh project with R 4.5 or later. Install the current
+development suite with `pak::pkg_install("CTTIR/hyperloom")`. The code
+also uses ggplot2, patchwork and digest. The
+[suite guide](https://cttir.github.io/hyperloom/articles/hyperloom.html)
+explains namespace-only use and how to inspect conflicting names.
 
 
 ``` r
-# remotes::install_github("CTTIR/hyperloom")
-members <- trimws(strsplit(packageDescription("hyperloom")$Imports, ",")[[1]])
-stopifnot(all(c("tivis.r", "cuvis.r", "hyperspectR", "hyperspectaculR",
-                "hypervideoR") %in% members))
+library(hyperloom)
+members <- hyperloom_packages()
+stopifnot(length(members) == 9L, all(hyperloom_status()$attached))
 writeLines(members)
 ```
 
 ```
-#> hyperspectR
-#> hyperspectaculR
 #> cuvis.r
 #> tivis.r
+#> hyperspectR
 #> hypervideoR
+#> hyperspectaculR
+#> hyperannotatR
+#> segmantR
+#> hypermodR
+#> qupflowR
 ```
 
 ``` r
-library(tivis.r)
-library(cuvis.r)
-library(hyperspectR)
-library(hyperspectaculR)
-library(hypervideoR)
 library(ggplot2)
 library(patchwork)
 ```
+
+An installed reader can still lack its instrument software. A working
+reader alone cannot establish reference validity, calibration or model
+transfer. For real files, keep the native wavelength and quality evidence
+through each step. The [TIVITA profile](https://github.com/CTTIR/tivis.r/blob/main/vignettes/tivis.Rmd)
+and [Cubert reference checks](https://github.com/CTTIR/cuvis.r/blob/main/vignettes/cuvis-r-calibration.Rmd)
+show what to verify before assigning physical units.
 
 ## Read a TIVITA recording
 
@@ -684,10 +700,107 @@ panel(1) + panel(5) + curve + plot_layout(widths = c(1, 1, 1.4))
 <p class="caption">The same synthetic scene at 0 and 0.48 seconds under different illumination. The white box marks the patch measured at 670 nm on a fixed scale from 0 to 0.6. The time series preserves the missing fourth slot.</p>
 </div>
 
+## Carry a reviewed region into modelling
+
+The earlier trace used rows 25–36 and columns 35–46. Draw the same
+rectangle in **hyperannotatR** using pixel edges. The top left edge is
+at zero-based coordinates (34, 24). In **segmantR**, retrieve the original
+slot 5 and intersect its support with the mask. Verify both the number of
+pixels and the mean against the independent array calculation above.
+
+
+``` r
+region <- at_roi_rect(34, 24, 46, 36, label = "patch")
+inside <- matrix(as.logical(at_mask(region, "binary", dims = c(80, 60))), 60, 80)
+image <- sg_from_hsi_block(block, slot_id = 5)
+support <- image$metadata$hsi_valid[, , 1]
+keep <- inside & !is.na(support) & support
+j <- match(5L, block$frames$slot)
+stopifnot(sum(inside) == 144L, sum(keep) == 144L,
+          isTRUE(all.equal(mean(block$values[, , 1, j][keep]), trace$value[j])))
+```
+
+### Verify a padded mask and its inverse
+
+The local **qupflowR** check maps the mask to a larger canvas and back.
+Here the review is simulated. In an actual exchange keep the expected
+registration independently of the returned record. A changed slot,
+digest or transform must stop the handoff. This example tests the mask
+protocol in R without launching QuPath.
+
+
+``` r
+hash <- function(x) digest::digest(x, algo = "sha256", serializeVersion = 2L)
+registration <- list(
+  contract = "hsi-registration-v1", recording_id = "simulated-scene",
+  frame_id = hash(block$frames$frame_id[j]), slot = 5L, stream = "cube",
+  observation_id = "patch", source_sha256 = block$provenance$source_sha256,
+  interpretation_sha256 = block$provenance$interpretation,
+  revision_sha256 = hash(inside), geometry_sha256 = hash(block$geometry),
+  transform_revision = "r1", centre = "zero_based", units = "pixel",
+  native_dims = c(80L, 60L), view_dims = c(100L, 80L),
+  forward = c(1, 0, 10, 0, 1, 10, 0, 0, 1),
+  inverse = c(1, 0, -10, 0, 1, -10, 0, 0, 1),
+  review = "reviewed", loss = "none"
+)
+received <- registration
+canvas <- qp_hsi_mask(inside, received, registration)
+back <- qp_hsi_mask(canvas, received, registration, inverse = TRUE)
+stopifnot(identical(back, inside), sum(is.na(canvas)) == 3200L)
+```
+
+
+``` r
+mask_view <- function(m, title) {
+  grid <- expand.grid(y = seq_len(nrow(m)), x = seq_len(ncol(m)))
+  grid$state <- as.vector(m)
+  ggplot(grid, aes(x, y, fill = state)) + geom_raster() +
+    scale_fill_manual(values = c("FALSE" = "#14334b", "TRUE" = "#2fdac1"),
+                      na.value = "#c8d2dc") +
+    scale_y_reverse() + coord_equal() + theme_void() +
+    theme(legend.position = "none", plot.title = element_text(size = 11)) +
+    labs(title = title)
+}
+mask_view(inside, "Original") + mask_view(canvas, "Padded view") +
+  mask_view(back, "Restored")
+```
+
+<div class="figure" style="text-align: center">
+<img src="figures/mask-view-1.png" alt="The same 144 pixels on the native grid, a padded canvas and the restored grid. Grey padding has no observed label." width="100%" />
+<p class="caption">The same 144 pixels on the native grid, a padded canvas and the restored grid. Grey padding has no observed label.</p>
+</div>
+
+### Select the same observation by frame key
+
+Read only the requested observation from the **hypermodR** dataset.
+Check its sample mask and mean against the original before fitting a
+model. Selecting by a frame key also works when a replay changes order.
+
+
+``` r
+dataset <- hm_from_hv_block(block)
+one <- hm_read_block(dataset, list(frame_id = block$frames$frame_id[j]))
+stopifnot(identical(one$qc$valid, block$valid[, , , j, drop = FALSE]))
+observed <- mean(one$values[, , 1, 1][back & keep])
+stopifnot(isTRUE(all.equal(observed, trace$value[j])))
+data.frame(slot = block$frames$slot[j], pixels = sum(keep),
+           direct = trace$value[j], after_exchange = observed)
+```
+
+```
+#>   slot pixels    direct after_exchange
+#> 1    5    144 0.2999513      0.2999513
+```
+
+The seven slots still belong to one recording. Split by participant or
+independent acquisition unit before fitting any model. The
+[modelling guides](https://cttir.github.io/hypermodR/articles/index.html)
+cover grouped evaluation and repeated observations.
+
 ## What this shows, and its limits
 
-The suite carries one object, `hsi_cube`, from file readers through a
-recorded preprocessing recipe to embeddings, classifiers and figures. On the
+Static analysis uses `hsi_cube`. Time series retain `hv_block` frame
+identities and support through the mask and modelling steps. On the
 simulated scenes, four tissue types were separable from their spectra alone.
 K-means on three principal components recovered the regions without labels.
 An SVM on smoothed, SNV-scaled spectra reached
@@ -700,7 +813,7 @@ oxygenation).
 
 The limits are as important. The data are simulated from a simple forward
 model, and the same extinction table drives simulation and fitting, so
-these numbers say the pipeline works, not that tissue can be classified.
+these numbers test the simulation pipeline. They cannot establish accuracy on real tissue.
 Real recordings add specular highlights, motion, camera noise and tissue
 types that do not follow four parameter sets. The fitted HbO2 fraction is
 strongly biased by scattering and should not be read as oxygen saturation.
@@ -710,23 +823,38 @@ pass the patient as the group to `hs_grouped_evaluate()`.
 
 ## Package versions
 
+The [source revisions](revisions.csv) identify the ten builds used for
+this run. To repeat the walkthrough in a fresh R 4.5+ project, download
+that file, install the pinned sources together and keep the SDK configuration
+separate. Use `pak::pkg_install(paste0("CTTIR/", pins$package, "@", pins$commit))`
+after reading the table. Use `hyperloom_status()` to inspect loaded copies.
+
 
 ``` r
-pkgs <- c("hyperloom", "tivis.r", "cuvis.r", "hyperspectR", "hyperspectaculR", "hypervideoR")
-knitr::kable(data.frame(
-  package = pkgs,
-  version = vapply(pkgs, function(p) as.character(packageVersion(p)), ""),
-  commit  = vapply(pkgs, function(p) packageDescription(p)$RemoteSha %||% NA_character_, "")
-), row.names = FALSE)
+pins <- read.csv("revisions.csv", colClasses = "character")
+pkgs <- c("hyperloom", hyperloom_packages())
+stopifnot(setequal(pins$package, pkgs), !anyDuplicated(pins$package),
+          all(grepl("^[0-9a-f]{40}$", pins$commit)))
+for (i in seq_len(nrow(pins))) {
+  p <- pins$package[i]
+  revision <- packageDescription(p)$RemoteSha
+  stopifnot(as.character(packageVersion(p)) == pins$version[i],
+            is.null(revision) || identical(revision, pins$commit[i]))
+}
+knitr::kable(pins, row.names = FALSE)
 ```
 
 
 
 |package         |version    |commit                                   |
 |:---------------|:----------|:----------------------------------------|
-|hyperloom       |0.2.0.9000 |ead5a9b112af864c17832e678b3ff91747e6e338 |
-|tivis.r         |0.2.0      |3fde1af943199c57b07ce6cfa173cc416e82ff80 |
-|cuvis.r         |0.2.0.9000 |db8906d6ee08a9fc23818eb0df4c7e9b3eabd6f6 |
-|hyperspectR     |0.3.0      |c22e0fea83f062cd02211493ce5378a924c4a75e |
-|hyperspectaculR |0.3.0      |c789263d1039aab54d6baeffc3678cf86c50546c |
-|hypervideoR     |0.1.0      |9c8bcef85e799aaf9437da8eb0465a057fab8938 |
+|hyperloom       |0.3.0.9000 |50b34efb998173b95a2e53d60e18cb2b0d49df00 |
+|cuvis.r         |0.2.0.9000 |30ebce6e484fb4be1df32da86a04c3439cf05a76 |
+|tivis.r         |0.2.0      |4b245bad7fd998ceff71d82babaae1059e99c987 |
+|hyperspectR     |0.3.0      |9f275be7b41d189f07d78d471b74ee7a87f881cb |
+|hyperannotatR   |0.4.0      |4fcc8c7901b4e5bd3e54dcdc02071863f322d17e |
+|hyperspectaculR |0.3.0      |aa01b57f8fe11a6d06adb655e6d0ff2b1c1673aa |
+|hypermodR       |0.1.0      |9243ee45e2483740d0966113771281342c875b5c |
+|hypervideoR     |0.1.0      |e46e0ed62185ffc1b9cc6fe2e9a8cbd47f763e5d |
+|segmantR        |0.3.0      |823a3974022959ff4f6cda4539218bad8748fec0 |
+|qupflowR        |0.1.0      |9e6e4a5e91f716969a887ad2e7a33c8d50b1a8bb |

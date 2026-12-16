@@ -21,8 +21,8 @@
   weight: 10
   status: "Walkthrough"
   research_question: "Can tissue regions be told apart by their reflectance spectra alone, and which spectral features separate them?"
-  description: "Executed walkthrough of the hyperloom suite: read a TIVITA recording with tivis.r and check the Cubert SDK through cuvis.r, then preprocess, fit hemoglobin, embed and classify simulated tissue scenes with hyperspectR, holding out whole scenes, and summarise the cube with hyperspectaculR. Replay a synthetic sequence with hypervideoR and verify what happens when a frame is missing."
-  featured_packages: [hyperloom, tivis.r, cuvis.r, hyperspectR, hyperspectaculR, hypervideoR]
+  description: "Executed walkthrough of the hyperloom suite: read a TIVITA recording with tivis.r and check the Cubert SDK through cuvis.r, then preprocess, fit hemoglobin, embed and classify simulated tissue scenes with hyperspectR, holding out whole scenes, and summarise the cube with hyperspectaculR. Replay a missing frame with hypervideoR. Draw a region with hyperannotatR, check supported pixels in segmantR, round-trip a mask in qupflowR and verify the hypermodR input."
+  featured_packages: [hyperloom, tivis.r, cuvis.r, hyperspectR, hyperspectaculR, hypervideoR, hyperannotatR, segmantR, qupflowR, hypermodR]
   learn:
     - "Reading TIVITA recordings and metadata into an hsi_cube with tivis.r"
     - "Reusable preprocessing recipes (Savitzky–Golay and SNV) with hyperspectR"
@@ -30,6 +30,7 @@
     - "PCA embeddings whose loadings read as spectra, and unsupervised region recovery"
     - "SVM classification evaluated with whole scenes held out"
     - "Reading frames out of order and preserving a gap in elapsed time"
+    - "Checking a 144-pixel region through padding, inverse mapping and model preparation"
 
 - name: "Multiplex Protein Quantification — From Plate Images to Cohort Inference"
   slug: multiplex-protein-cohort

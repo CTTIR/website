@@ -257,6 +257,41 @@ body.colorscheme-dark .cttir-pipeline .cttir-brand-images .cttir-brand-dark { di
   color: var(--cttir-card-muted);
   text-align: center;
 }
+/* The imaging walkthrough spans several rows. Number each step in reading order. */
+[data-suite="hyperloom"] .cttir-pipeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  gap: 1rem;
+  counter-reset: step;
+}
+[data-suite="hyperloom"] .cttir-pipeline__step {
+  min-width: 0;
+  max-width: none;
+  padding: 1.2rem 0.6rem;
+  font-size: 1.35rem;
+  justify-content: flex-start;
+  counter-increment: step;
+}
+[data-suite="hyperloom"] .cttir-pipeline__step::after { display: none; }
+[data-suite="hyperloom"] .cttir-pipeline__step::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  top: 0.7rem;
+  left: 0.8rem;
+  color: var(--cttir-card-muted);
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+[data-suite="hyperloom"] .cttir-pipeline__pkg code {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+[data-suite="hyperloom"] .cttir-pipeline-figure figcaption,
+[data-suite="hyperloom"] .caption,
+[data-suite="hyperloom"] .cttir-walkthrough__data {
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
 /* Three-dot maturity indicator */
 .cttir-status {
   display: inline-flex;

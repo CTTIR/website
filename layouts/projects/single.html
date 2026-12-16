@@ -1,7 +1,7 @@
 {{ define "content" }}
 {{/* Walkthrough or project overview behind a Projects & Workflows tile. */}}
 <section class="container page">
-  <article class="cttir-walkthrough">
+  <article class="cttir-walkthrough"{{ with .Params.suite }} data-suite="{{ . }}"{{ end }}>
     <header>
       <h1 class="title"><span class="title-text">{{ .Title }}</span></h1>
       {{ with .Params.question }}<p class="cttir-card__question"><em>{{ . }}</em></p>{{ end }}
