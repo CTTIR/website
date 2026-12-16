@@ -1,8 +1,8 @@
 ---
 title: "Hyperspectral Tissue Characterization"
-date: 2026-11-02
+date: 2026-12-16
 question: "Can tissue regions be told apart by their reflectance spectra alone, and which spectral features separate them?"
-data: "Two sources, both synthetic. The example recording bundled with `tivis.r` (12 × 16 pixels, 8 bands at 500–535 nm), a generated cube written in the real TIVITA `SpecCube.dat` layout; and six 60 × 80-pixel tissue scenes simulated in this walkthrough (seeded) on the TIVITA wavelength grid (500–995 nm in 5 nm steps) from the Prahl hemoglobin extinction table that ships with `hyperspectR`. No patient, cohort or project data."
+data: "Two sources, both synthetic. The example recording bundled with `tivis.r` (12 × 16 pixels, 8 bands at 500–535 nm), a generated cube written in the real TIVITA `SpecCube.dat` layout; and six 60 × 80-pixel tissue scenes simulated in this walkthrough (seeded) on the TIVITA wavelength grid (500–995 nm in 5 nm steps) from the Prahl hemoglobin extinction table that ships with `hyperspectR`. A short spectral sequence adds known illumination changes and one missing frame to the first simulated scene. No patient, cohort or project data."
 pipeline:
   - label: "Install the suite"
     pkg: hyperloom
@@ -19,7 +19,9 @@ pipeline:
     pkg: hyperspectR
   - label: "Spectral summaries"
     pkg: hyperspectaculR
-packages: [hyperloom, tivis.r, cuvis.r, hyperspectR, hyperspectaculR]
+  - label: "Replay a sequence and identify a gap"
+    pkg: hypervideoR
+packages: [hyperloom, tivis.r, cuvis.r, hyperspectR, hyperspectaculR, hypervideoR]
 ---
 
 A hyperspectral camera records a reflectance spectrum at every pixel. This
@@ -29,20 +31,29 @@ spectra, and summarise them visually. The tissue scenes are simulated, so the
 right answer is known in advance. That is deliberate: it lets us check what
 each step recovers and where it goes wrong.
 
+
+
 ## Install the suite
 
-`hyperloom` installs the four member packages and their dependencies. It has
+`hyperloom` installs the five member packages and their dependencies. It has
 no functions of its own and attaches nothing, so the members are loaded
 directly.
 
 
 ``` r
 # remotes::install_github("CTTIR/hyperloom")
-trimws(strsplit(packageDescription("hyperloom")$Imports, ",")[[1]])
+members <- trimws(strsplit(packageDescription("hyperloom")$Imports, ",")[[1]])
+stopifnot(all(c("tivis.r", "cuvis.r", "hyperspectR", "hyperspectaculR",
+                "hypervideoR") %in% members))
+writeLines(members)
 ```
 
 ```
-#> [1] "hyperspectR"     "hyperspectaculR" "cuvis.r"         "tivis.r"
+#> hyperspectR
+#> hyperspectaculR
+#> cuvis.r
+#> tivis.r
+#> hypervideoR
 ```
 
 ``` r
@@ -50,6 +61,7 @@ library(tivis.r)
 library(cuvis.r)
 library(hyperspectR)
 library(hyperspectaculR)
+library(hypervideoR)
 library(ggplot2)
 library(patchwork)
 ```
@@ -93,12 +105,15 @@ meta$Aufnahme$Aufnahmemodus
 ```
 
 `hs_read_tivita()` calls the same reader and returns an `hsi_cube`, the class
-that the rest of the suite works on. It carries the wavelengths, a pixel mask
-and the acquisition metadata.
+used for analysis. Here the fixture generator specifies its eight wavelengths.
+For an instrument file, use the device profile and preserve unknown wavelengths
+until calibration evidence is available.
 
 
 ``` r
-rec <- hs_read_tivita(f, verbose = FALSE)
+profile <- tivis_profile(f, list(wavelengths = seq(500, 535, by = 5)),
+                         evidence = list(wavelengths = "bundled synthetic fixture"))
+rec <- hs_read_tivita(f, profile = profile, verbose = FALSE)
 rec
 ```
 
@@ -135,7 +150,10 @@ cuvis_available()
 ```
 
 ``` r
-if (cuvis_available()) cuvis_version()
+if (cuvis_available()) {
+  if (!cuvis_is_initialized()) cuvis_init()
+  print(cuvis_version())
+}
 ```
 
 ```
@@ -588,6 +606,84 @@ sapply(hsa_provenance(fusion)$selection[c("red", "green", "blue")], `[[`, "coord
 #> [3,] 900   700  580
 ```
 
+## Replay a spectral sequence with a missing frame
+
+One scene can also serve as a controlled test of a video pipeline. We keep
+the same pixels and multiply three bands by a known illumination factor at
+each capture. Slot 4 is missing. Its position on the clock stays in the
+record, even when frames are requested in reverse order. A reduction in
+signal here has a known optical cause and carries no evidence of a change
+in tissue physiology.
+
+
+``` r
+ticks <- c(0, 100, 240, 360, 480, 620, 800)
+gain <- c(1, .9, .7, NA, .65, .85, 1)
+nm <- c(540, 670, 800)
+base <- scene$cube$data[, , match(nm, wl), drop = FALSE]
+signal <- array(NA_real_, c(dim(base), length(ticks)))
+for (i in seq_along(ticks)) signal[, , , i] <- base * gain[i]
+sequence <- hv_source(signal, ticks = ticks, tick_seconds = .001,
+  wavelengths = nm, quality = array(0L, c(60, 80, 7)),
+  frame_flags = rep(0L, 7), states = ifelse(is.na(gain), "missing", "present"))
+read_series <- function(x) {
+  reader <- hv_open(x)
+  on.exit(hv_close(reader))
+  reverse <- hv_read_block(reader, slots = c(7, 1), bands = 2L)
+  stopifnot(identical(reverse$frames$slot, c(7L, 1L)))
+  hv_read_block(reader, bands = 2L)
+}
+block <- read_series(sequence)
+block$frames[, c("slot", "state", "time")]
+```
+
+```
+#>   slot   state time
+#> 1    1 present 0.00
+#> 2    2 present 0.10
+#> 3    3 present 0.24
+#> 4    4 missing 0.36
+#> 5    5 present 0.48
+#> 6    6 present 0.62
+#> 7    7 present 0.80
+```
+
+We measure the central patch at 670 nm. A single fixed display range lets
+us compare intensities across frames. The missing observation breaks the
+curve. The check below also verifies the measured intensity ratios against
+the known factors at every available time.
+
+
+``` r
+spec <- hsa_display_spec(c(0, .6), unit = "native", wavelength = 670)
+panel <- function(i) {
+  z <- hsa_render_frame(block, spec, slot_id = i)
+  z$plot +
+    annotate("rect", xmin = 34.5, xmax = 46.5, ymin = 24.5, ymax = 36.5,
+             colour = "white", fill = NA, linewidth = .55) +
+    labs(title = sprintf("%.2f s", block$frames$time[i]),
+                subtitle = NULL, caption = NULL, x = NULL, y = NULL)
+}
+trace <- data.frame(time = block$frames$time, value = NA_real_, valid = FALSE)
+for (i in seq_along(ticks)) {
+  keep <- block$valid[25:36, 35:46, 1, i] %in% TRUE
+  if (any(keep)) {
+    trace$value[i] <- mean(block$values[25:36, 35:46, 1, i][keep])
+    trace$valid[i] <- TRUE
+  }
+}
+stopifnot(identical(trace$valid, !is.na(gain)),
+          isTRUE(all.equal(trace$value / trace$value[1], gain)))
+curve <- hsa_event_view(trace, spec, max_gap = .2) +
+  labs(title = "Central patch", y = "Signal at 670 nm")
+panel(1) + panel(5) + curve + plot_layout(widths = c(1, 1, 1.4))
+```
+
+<div class="figure" style="text-align: center">
+<img src="figures/sequence-view-1.png" alt="The same synthetic scene at 0 and 0.48 seconds under different illumination. The white box marks the patch measured at 670 nm on a fixed scale from 0 to 0.6. The time series preserves the missing fourth slot." width="100%" />
+<p class="caption">The same synthetic scene at 0 and 0.48 seconds under different illumination. The white box marks the patch measured at 670 nm on a fixed scale from 0 to 0.6. The time series preserves the missing fourth slot.</p>
+</div>
+
 ## What this shows, and its limits
 
 The suite carries one object, `hsi_cube`, from file readers through a
@@ -616,7 +712,7 @@ pass the patient as the group to `hs_grouped_evaluate()`.
 
 
 ``` r
-pkgs <- c("hyperloom", "tivis.r", "cuvis.r", "hyperspectR", "hyperspectaculR")
+pkgs <- c("hyperloom", "tivis.r", "cuvis.r", "hyperspectR", "hyperspectaculR", "hypervideoR")
 knitr::kable(data.frame(
   package = pkgs,
   version = vapply(pkgs, function(p) as.character(packageVersion(p)), ""),
@@ -628,8 +724,9 @@ knitr::kable(data.frame(
 
 |package         |version    |commit                                   |
 |:---------------|:----------|:----------------------------------------|
-|hyperloom       |0.1.1      |bfd38304aa1e89e783a904172070511d2485868f |
-|tivis.r         |0.1.0      |1a28d08f8a24fbeaed0e353ba81aa20f5f36831a |
-|cuvis.r         |0.1.0      |89bb9c2a0b7480414e375db4a89097143e32c846 |
-|hyperspectR     |0.2.0.9000 |09170d23b7c4191e550e2f8eb78868e8d2c3a087 |
-|hyperspectaculR |0.2.0      |eb3067ad4e2101db0b1f2d820cf4d9d1715d9f5f |
+|hyperloom       |0.2.0.9000 |ead5a9b112af864c17832e678b3ff91747e6e338 |
+|tivis.r         |0.2.0      |3fde1af943199c57b07ce6cfa173cc416e82ff80 |
+|cuvis.r         |0.2.0.9000 |db8906d6ee08a9fc23818eb0df4c7e9b3eabd6f6 |
+|hyperspectR     |0.3.0      |c22e0fea83f062cd02211493ce5378a924c4a75e |
+|hyperspectaculR |0.3.0      |c789263d1039aab54d6baeffc3678cf86c50546c |
+|hypervideoR     |0.1.0      |9c8bcef85e799aaf9437da8eb0465a057fab8938 |

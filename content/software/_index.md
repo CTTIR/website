@@ -4,6 +4,15 @@ description = "Open-source software from the CTTIR group"
 intro = "Public packages, applications and learning resources from CTTIR, checked on 11 December 2026, plus the externally maintained lstparsR companion. Public availability does not imply a stable release or scientific validation."
 +++
 
+## Hyperspectral recordings with hypervideoR
+
+[hypervideoR](https://github.com/CTTIR/hypervideoR) is the fifth member of
+[hyperloom](https://github.com/CTTIR/hyperloom). The
+[worked example](../projects/hsi-tissue-characterization/#replay-a-spectral-sequence-with-a-missing-frame)
+reads frames in reverse order, keeps a missed capture visible and compares
+the same patch at two times with a fixed colour scale. It runs on simulated
+data without camera hardware.
+
 ## Ultrasound research with sonographR
 
 [sonographR](https://cttir.github.io/sonographR/) connects acquisition records,

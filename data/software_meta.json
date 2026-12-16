@@ -57,8 +57,8 @@
     "version": "0.2.0"
   },
   "cuvis.r": {
-    "updated": "2026-12-09",
-    "version": "0.2.0"
+    "updated": "2026-12-16",
+    "version": "0.2.0.9000"
   },
   "delphyR": {
     "updated": "2026-12-09",
@@ -85,20 +85,24 @@
     "version": "0.4.0"
   },
   "hyperloom": {
-    "updated": "2026-12-09",
-    "version": "0.2.0"
+    "updated": "2026-12-16",
+    "version": "0.2.0.9000"
   },
   "hypermodR": {
-    "updated": "2026-12-09",
+    "updated": "2026-12-16",
     "version": "0.1.0"
   },
   "hyperspectR": {
-    "updated": "2026-12-09",
+    "updated": "2026-12-16",
     "version": "0.3.0"
   },
   "hyperspectaculR": {
-    "updated": "2026-12-09",
+    "updated": "2026-12-16",
     "version": "0.3.0"
+  },
+  "hypervideoR": {
+    "updated": "2026-12-16",
+    "version": "0.1.0"
   },
   "infercalcR": {
     "updated": "2026-12-09",
@@ -172,7 +176,7 @@
     "version": "0.5.0"
   },
   "segmantR": {
-    "updated": "2026-12-09",
+    "updated": "2026-12-16",
     "version": "0.3.0"
   },
   "shinylaunchR": {
@@ -204,7 +208,7 @@
     "version": "0.1.0"
   },
   "tivis.r": {
-    "updated": "2026-12-09",
+    "updated": "2026-12-16",
     "version": "0.2.0"
   }
 }

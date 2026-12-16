@@ -75,7 +75,7 @@
   status: usable
   category: "R Packages"
   group: "Spectral imaging"
-  description: "Suite package for CTTIR hyperspectral imaging, bringing together hyperspectR, hyperspectaculR, cuvis.r and tivis.r."
+  description: "Installs the five CTTIR hyperspectral imaging packages including hyperspectR, hyperspectaculR, hypervideoR, cuvis.r and tivis.r."
   github: https://github.com/CTTIR/hyperloom
   docs: https://github.com/CTTIR/hyperloom#readme
   logo: /website/images/hex/hyperloom.svg
@@ -148,11 +148,21 @@
   logo: /website/images/hex/tivis.r.svg
   logo_dark: /website/images/hex/tivis.r-dark.svg
 
+- name: hypervideoR
+  status: usable
+  category: "R Packages"
+  group: "Spectral imaging"
+  description: "Inspect spectral recordings with original frame positions, capture times, missing intervals and quality masks. Read selected windows from Cubert sessions and TIVITA scans."
+  github: https://github.com/CTTIR/hypervideoR
+  docs: https://github.com/CTTIR/hypervideoR#readme
+  logo: /website/images/hex/hypervideoR.svg
+  logo_dark: /website/images/hex/hypervideoR-dark.svg
+
 - name: hypermodR
   status: draft
   category: "R Packages"
   group: "Spectral imaging"
-  description: "Hyperspectral modelling and validation — proposed interpretable and black-box workflows, image and video interoperability, optional model backends and a Shiny workbench."
+  description: "Hyperspectral modelling with grouped validation, temporal reference models, optional backends and a Shiny workbench."
   github: https://github.com/CTTIR/hypermodR
   docs: https://github.com/CTTIR/hypermodR#readme
   logo: /website/images/hex/hypermodR.svg
