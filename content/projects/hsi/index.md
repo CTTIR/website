@@ -1,7 +1,7 @@
 ---
 title: "Hyperspectral Imaging"
 date: 2026-11-02
-lastmod: 2026-12-17T00:15:00+01:00
+lastmod: 2026-12-17T14:01:00+01:00
 question: "Can tissue be characterised from its reflectance spectra alone?"
 suite: hyperloom
 pipeline:
@@ -39,6 +39,9 @@ pak::pkg_install("CTTIR/hyperloom")
 library(hyperloom)
 hyperloom_status()
 hyperloom_conflicts()
+if ("hyperloom_preflight" %in% getNamespaceExports("hyperloom")) {
+  hyperloom_preflight(c("reference", "acquisition", "temporal", "display"))
+}
 ```
 
 The synthetic examples work without a camera. For actual files verify the
@@ -78,6 +81,10 @@ classifies whole held-out scenes and summarises the result. The
 [sequence example](../hsi-tissue-characterization/#replay-a-spectral-sequence-with-a-missing-frame)
 shows how a missing capture affects a time series under controlled changes in
 illumination. Every figure comes from running the code shown.
+
+The [response maps](../hsi-tissue-characterization/#measure-change-without-bridging-the-gap)
+show how much time contributes to a pixel's mean change. Compare the
+result with the coverage map before accepting a region or fitting a model.
 
 The [region handoff](../hsi-tissue-characterization/#carry-a-reviewed-region-into-modelling)
 checks a 144-pixel mask against the original signal after exchange. The

@@ -1,7 +1,7 @@
 ---
 title: "Hyperspectral Tissue Characterization"
 date: 2026-12-16
-lastmod: 2026-12-17T00:15:00+01:00
+lastmod: 2026-12-17T14:01:00+01:00
 question: "Can tissue regions be told apart by their reflectance spectra alone, and which spectral features separate them?"
 data: "Two sources, both synthetic. The example recording bundled with `tivis.r` (12 × 16 pixels, 8 bands at 500–535 nm), a generated cube written in the real TIVITA `SpecCube.dat` layout; and six 60 × 80-pixel tissue scenes simulated in this walkthrough (seeded) on the TIVITA wavelength grid (500–995 nm in 5 nm steps) from the Prahl hemoglobin extinction table that ships with `hyperspectR`. A short spectral sequence adds known illumination changes and one missing frame to the first simulated scene. No patient, cohort or project data."
 suite: hyperloom
@@ -69,11 +69,21 @@ through each step. The [TIVITA profile](https://github.com/CTTIR/tivis.r/blob/ma
 and [Cubert reference checks](https://github.com/CTTIR/cuvis.r/blob/main/vignettes/cuvis-r-calibration.Rmd)
 show what to verify before assigning physical units.
 
+Check the individual functions required here. On a machine without a
+linked SDK, the Cubert step is unavailable. The synthetic time series
+still runs. An available function cannot grant scientific clearance.
+
+```{r workflow-check}
+steps <- hyperloom_preflight()
+steps[c("step", "package", "available", "reason")]
+stopifnot(!any(steps$qualified))
+```
+
 ## Read a TIVITA recording
 
-The Diaspective TIVITA Suite stores each capture as a binary
-`*_SpecCube.dat` file next to a `*_meta.log`. `tivis.r` reads both in pure R.
-The header is read first, without touching the samples:
+A TIVITA export can include a named `*_SpecCube.dat` and its `*_meta.log`.
+A bare `SpecCube.dat` can also occur. Keep its missing context visible.
+Start with the header and check the evidence before converting values.
 
 ```{r tivita-header}
 f <- tivis_example_file()
@@ -82,6 +92,9 @@ str(tivis_read_header(f))
 
 meta <- tivis_get_metadata(sub("_SpecCube[.]dat$", "_meta.log", f))
 meta$Aufnahme$Aufnahmemodus
+audit <- tivis_calibration_audit(f)
+audit$roles[c("role", "context", "mode", "qa_pixels")]
+stopifnot(!audit$calibrated)
 ```
 
 `hs_read_tivita()` calls the same reader and returns an `hsi_cube`, the class
@@ -100,7 +113,7 @@ rec
 hs_plot_image(rec, wavelength = 515) + hs_plot_spectra(rec)
 ```
 
-A full TIVITA cube has 100 bands and is roughly 123 MB. The bundled file is a
+A 640 × 480 TIVITA cube with 100 float32 bands is roughly 123 MB. The bundled file is a
 small fixture with only the first eight bands: enough to exercise the parser,
 too narrow for tissue indices. The rest of the walkthrough therefore uses
 simulated scenes on the full TIVITA wavelength grid.
@@ -120,6 +133,24 @@ if (cuvis_available()) {
   print(cuvis_version())
 }
 cuvis_processing_modes
+```
+
+For a recorded session, index the physical slots before requesting a
+window. A single shot can occupy just one slot. Use the same embedded
+references across repeated reads of one session, and record the original
+and effective flags. A stored sensor image may require an explicit
+reconstruction to provide a spectral cube.
+
+```{r native-reader, eval=FALSE}
+session <- cuvis_session(path)
+index <- cuvis_slot_index(session, source_sha256 = expected_sha256)
+table(index$status)
+read <- cuvis_slot_reader(session, mode = "stored")
+slot <- head(index$slot[index$status == "ok"], 1)
+if (length(slot)) {
+  tile <- read(slot, rows = 1:4, cols = 1:6)
+  print(tile[c("status", "frame_flags", "quality", "stored_quality")])
+}
 ```
 
 ## Simulate tissue scenes
@@ -472,6 +503,35 @@ curve <- hsa_event_view(trace, spec, max_gap = .2) +
 panel(1) + panel(5) + curve + plot_layout(widths = c(1, 1, 1.4))
 ```
 
+## Measure change without bridging the gap
+
+Use the first two samples as the baseline. The post-baseline clock
+spans 0.70 seconds. Only the adjacent pairs 2–3, 5–6 and 6–7 have
+two observations. They cover 0.46 seconds in all. A full-duration
+requirement therefore rejects every pixel. For this demonstration,
+a second analysis explicitly accepts coverage of at least 60%.
+
+```{r response-support, fig.height = 4.1, fig.cap = "The left panel shows mean change at fixed coordinates during supported intervals. The coverage panel is uniform because one missing capture affects every pixel."}
+complete <- hv_response_map(block, 1, c(0, .1), max_gap = .2)
+partial <- hv_response_map(block, 1, c(0, .1), max_gap = .2, coverage = .6)
+stopifnot(!any(complete$valid), all(partial$valid),
+          all(abs(partial$duration - .46) < 1e-12),
+          all(abs(partial$coverage - .46 / .70) < 1e-12))
+change_spec <- hsa_display_spec(c(-.1, 0), unit = "native", wavelength = 670)
+time_spec <- hsa_display_spec(c(0, 1), unit = "fraction")
+change <- hsa_response_view(partial, change_spec,
+                            expected = block$provenance$product)
+fraction <- hsa_response_view(partial, time_spec, metric = "coverage")
+change + labs(caption = "Minimum coverage 60% · no clipping") +
+  (fraction + labs(caption = "0.46 of 0.70 seconds observed"))
+```
+
+The signal is averaged over observed time only. No interpolation supplies
+the missing fourth sample. If the scene moves, a fixed pixel can contain
+different material at different times. Inspect a proposed trajectory with
+[the moving-region example](https://github.com/CTTIR/hypervideoR/blob/main/guides/motion-and-regions.md)
+before attributing a change to the same tissue.
+
 ## Carry a reviewed region into modelling
 
 The earlier trace used rows 25–36 and columns 35–46. Draw the same
@@ -489,6 +549,24 @@ keep <- inside & !is.na(support) & support
 j <- match(5L, block$frames$slot)
 stopifnot(sum(inside) == 144L, sum(keep) == 144L,
           isTRUE(all.equal(mean(block$values[, , 1, j][keep]), trace$value[j])))
+```
+
+### Recover exclusive regions without changing the source
+
+Suppose the same annotator drew a second class that shares the first
+column of the patch. A protocol for mutually exclusive regions can
+exclude those 12 pixels from both classes. Keep the 144-pixel original
+for the exchange below. Apply this rule separately to each annotator.
+
+```{r exclusive-masks}
+adjacent <- matrix(FALSE, 60, 80)
+adjacent[25:36, 30:35] <- TRUE
+layers <- list(patch = inside, adjacent = adjacent)
+grids <- c(patch = "scene-slot-5", adjacent = "scene-slot-5")
+exclusive <- at_resolve_masks(layers, grids, "exclusive", "patch")
+stopifnot(sum(exclusive$overlap) == 12, sum(exclusive$mask) == 132,
+          identical(exclusive$layers$patch, inside))
+c(original = sum(inside), exclusive = sum(exclusive$mask))
 ```
 
 ### Verify a padded mask and its inverse
@@ -554,6 +632,25 @@ The seven slots still belong to one recording. Split by participant or
 independent acquisition unit before fitting any model. The
 [modelling guides](https://cttir.github.io/hypermodR/articles/index.html)
 cover grouped evaluation and repeated observations.
+
+## Protect a truly external assessment
+
+Here two different subject identifiers point to the same animal. Declare
+that relationship from independent records before fitting. The default
+external split rejects a shared identity. This example removes the linked
+training row and leaves the assessment set unchanged. All tuning must
+stay inside the remaining development data.
+
+```{r identity-guard}
+observations <- data.frame(observation_id = letters[1:5],
+                           subject_id = c("A", "B", "C", "D", "X"))
+task <- hm_task("y", "regression", "spectrum", "subject_id")
+links <- data.frame(field = "subject_id", left = "B", right = "X")
+fold <- hm_external_split(observations, task, observations$subject_id == "X",
+                          links, overlap = "exclude_training")
+stopifnot(identical(fold$test, 5L), identical(fold$excluded, 2L))
+fold[c("train", "excluded", "test")]
+```
 
 ## What this shows, and its limits
 
