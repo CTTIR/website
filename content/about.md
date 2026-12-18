@@ -62,7 +62,7 @@ work; a released CTTIR-trained model is not implied.
   [qviewparsR](https://github.com/CTTIR/qviewparsR) turn specialised data into
   reusable R objects. [revstudR](https://github.com/CTTIR/revstudR) provides a
   workbench for traceable evidence reviews.
-- **Teaching and shared resources.** A four-course biostatistics curriculum,
+- **Teaching and shared resources.** A ten-course programme in statistics, imaging and research computing,
   practical tutorials and curated method references support the use and critical
   appraisal of these tools. Explore the [tutorials](../tutorials/), [books](../books/), [courses](../courses/)
   and [Ressources](../ressources/).

@@ -1,13 +1,18 @@
 +++
 title = "Tutorials"
-description = "R tutorials on R in general: a knowledge base of runnable method pages"
+description = "Explore 23 areas of R, from statistical foundations to spectral and spatial imaging."
 +++
 
-Tutorials on R in general, written for anyone who works with data in R and not tied to CTTIR projects. They form a knowledge base and starting point that also serves as an in-depth reference: more than 550 runnable method pages in 16 topic areas, a test-selection decision tree and companion Shiny apps. Source: [CTTIR/tutorials](https://github.com/CTTIR/tutorials). Content and code licences are stated alongside each resource and in its repository.
+Browse [more than 1,300 R tutorials in 23 topic areas](https://cttir.github.io/tutorials/overview.html). Each worked example comes with its R script, data, results table and figure. The collection also includes [30 decision guides](https://cttir.github.io/tutorials/decision-tree/) and 16 Shiny guides. The [source repository](https://github.com/CTTIR/tutorials) lists the licences.
 
-## R Tutorials
+## Where to start
 
-A topic-organised library of standalone tutorials in R, from foundations and visualisation to modelling, machine learning and bioinformatics. Site: <https://cttir.github.io/tutorials/>.
+- [Compare R packages](https://cttir.github.io/tutorials/methods.html#comparisons) for the same statistical question.
+- [Follow a project through 12 workflows](https://cttir.github.io/tutorials/workflows.html) with 73 runnable steps.
+- [Select observations across linked charts](https://cttir.github.io/tutorials/tutorials/visualisation/linked-brushing.html) and inspect the corresponding rows.
+- [Visit the tutorial homepage](https://cttir.github.io/tutorials/) for the full collection.
+
+## Topics
 
 <table class="cttir-toc">
 <tbody>
@@ -27,5 +32,12 @@ A topic-organised library of standalone tutorials in R, from foundations and vis
 <tr><td><a href="https://cttir.github.io/tutorials/tutorials/clinical-biostatistics/">Clinical Biostatistics</a></td><td>— RCT design, adaptive trials, diagnostic accuracy, agreement.</td></tr>
 <tr><td><a href="https://cttir.github.io/tutorials/tutorials/meta-analysis/">Meta-Analysis</a></td><td>— Effect-size pooling, heterogeneity, bias, network meta-analysis.</td></tr>
 <tr><td><a href="https://cttir.github.io/tutorials/tutorials/experimental-design/">Experimental Design</a></td><td>— Factorials, response surfaces, mixture designs, robust design.</td></tr>
+<tr><td><a href="https://cttir.github.io/tutorials/tutorials/classification-metrics/">Classification Metrics</a></td><td>— Explore the four cells of a decision table, the trade-offs between classification measures and the calibration of predicted probabilities.</td></tr>
+<tr><td><a href="https://cttir.github.io/tutorials/tutorials/statistical-computing/">Statistical Computing</a></td><td>— Reconstruct numerical results with base R and infercalcR. Explore rounding, transformations, probability functions and numerical agreement.</td></tr>
+<tr><td><a href="https://cttir.github.io/tutorials/tutorials/dicom-imaging/">DICOM Imaging</a></td><td>— Work through image geometry, orientation, labelled volumes and agreement using synthetic images.</td></tr>
+<tr><td><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/">Spectral Imaging</a></td><td>— Follow the hyperloom packages from a wavelength grid through preprocessing, annotation, visualisation and evaluation.</td></tr>
+<tr><td><a href="https://cttir.github.io/tutorials/tutorials/spatial-imaging/">Spatial Image Analysis</a></td><td>— Use the phenoloom packages to study objects, recorded features, label rules and neighbourhoods in simulated images.</td></tr>
+<tr><td><a href="https://cttir.github.io/tutorials/tutorials/research-workflows/">Research Workflows</a></td><td>— Connect individual methods through reproducible calculations, tables, figures and checks across twelve learning paths.</td></tr>
+<tr><td><a href="https://cttir.github.io/tutorials/tutorials/research-tools/">Research Tools in R</a></td><td>— Explore R packages for data handling, measurement, evidence synthesis, reporting and teaching.</td></tr>
 </tbody>
 </table>
