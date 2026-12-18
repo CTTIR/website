@@ -29,7 +29,7 @@
   content: "";border: 4px solid transparent;border-top-color: currentColor;
   margin-top: 5px;
 }
-.cttir-mode-panel,.cttir-mode-float {
+.cttir-mode-panel {
   font-size: 16px;
   border:1px solid #8797a8;
   color:#212121;
@@ -42,8 +42,29 @@
 }
 .cttir-mode-panel {width:164px;max-width:95vw;max-height:92vh;overflow:auto;padding:4px;}
 .cttir-mode-panel[hidden] {display:none!important;}
-.cttir-mode-float {right:14px;bottom:18px;}
-.cttir-mode-panel[data-scheme=dark],.cttir-mode-float[data-scheme=dark] {
+nav.navigation {height:auto;min-height:60px;}
+nav.navigation .container {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  row-gap:4px;
+  min-height:44px;
+}
+nav.navigation .navigation-title {flex:none;margin-right:auto;}
+nav.navigation .navigation-list {padding-left:0;}
+nav.navigation .cttir-mode-button {flex:none;order:2;margin-left:4px;}
+@media (min-width:769px) and (max-width:930px) {
+  nav.navigation .navigation-list .navigation-item > a {margin-inline:0.5rem;}
+}
+@media (max-width:768px) {
+  nav.navigation .cttir-mode-button {order:0;margin-right:6px;}
+  nav.navigation .navigation-list {order:3;top:0;transition:none;}
+  nav.navigation .menu-button {
+    min-height:44px;min-width:44px;display:inline-flex;
+    align-items:center;justify-content:center;margin:0;
+  }
+}
+.cttir-mode-panel[data-scheme=dark] {
   background:#212121;color:#fafafa;
 }
 .cttir-mode-panel button {
@@ -82,11 +103,9 @@
     panel.hidden = true;
     panel.setAttribute('role','group');
     panel.setAttribute('aria-label','Colour mode');
-    const fixed = !original.closest('.navbar') && original.id !== 'lightswitch';
-    if (fixed) {
-      toggle.classList.add('cttir-mode-float');
-      document.body.append(toggle);
-    } else original.before(toggle);
+    const brand = document.querySelector('nav.navigation .navigation-title');
+    if (!brand) return;
+    brand.after(toggle);
     original.hidden = true;
     document.body.append(panel);
     document.documentElement.classList.add('cttir-mode-ready');
@@ -144,6 +163,8 @@
     toggle.onclick = e => {
       e.stopPropagation();
       if (!panel.hidden) return close(true);
+      const menu = document.getElementById('menu-toggle');
+      if (menu && menu.checked) menu.checked = false;
       panel.hidden = false;
       toggle.setAttribute('aria-expanded','true');
       place();

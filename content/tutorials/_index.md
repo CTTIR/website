@@ -3,13 +3,17 @@ title = "Tutorials"
 description = "Explore 23 areas of R, from statistical foundations to spectral and spatial imaging."
 +++
 
-Browse [more than 1,300 R tutorials in 23 topic areas](https://cttir.github.io/tutorials/overview.html). Each worked example comes with its R script, data, results table and figure. The collection also includes [30 decision guides](https://cttir.github.io/tutorials/decision-tree/) and 16 Shiny guides. The [source repository](https://github.com/CTTIR/tutorials) lists the licences.
+Browse [1,680 R tutorials in 23 topic areas](https://cttir.github.io/tutorials/overview.html). Each worked example comes with its R script, data, results table and figure. The collection also includes [30 decision guides](https://cttir.github.io/tutorials/decision-tree/) and 16 Shiny guides. The [source repository](https://github.com/CTTIR/tutorials) lists the licences.
 
 ## Where to start
 
 - [Compare R packages](https://cttir.github.io/tutorials/methods.html#comparisons) for the same statistical question.
 - [Follow a project through 12 workflows](https://cttir.github.io/tutorials/workflows.html) with 73 runnable steps.
 - [Select observations across linked charts](https://cttir.github.io/tutorials/tutorials/visualisation/linked-brushing.html) and inspect the corresponding rows.
+- [Check an annotated chart](https://cttir.github.io/tutorials/tutorials/visualisation/infereportr-statcompare.html) against its adjusted probabilities.
+- [Calculate a mean from image tiles](https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-map-windows.html) and see how smaller border tiles affect it.
+- [Count complete observations](https://cttir.github.io/tutorials/tutorials/spatial-imaging/cellspecr-cs-signal-policy.html) as the minimum signal increases.
+- [Compare mask voting with probability averaging](https://cttir.github.io/tutorials/tutorials/dicom-imaging/vascimagr-nnunet-predict.html) using a simulated volume.
 - [Visit the tutorial homepage](https://cttir.github.io/tutorials/) for the full collection.
 
 ## Topics
