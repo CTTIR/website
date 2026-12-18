@@ -3,12 +3,15 @@ title = "Tutorials"
 description = "Explore 23 areas of R, from statistical foundations to spectral and spatial imaging."
 +++
 
-Browse [1,680 R tutorials in 23 topic areas](https://cttir.github.io/tutorials/overview.html). Each worked example comes with its R script, data, results table and figure. The collection also includes [30 decision guides](https://cttir.github.io/tutorials/decision-tree/) and 16 Shiny guides. The [source repository](https://github.com/CTTIR/tutorials) lists the licences.
+Browse [1,801 R tutorials in 23 topic areas](https://cttir.github.io/tutorials/overview.html). Each worked example comes with its R script, data, results table and figure. The collection also includes [30 decision guides](https://cttir.github.io/tutorials/decision-tree/) and 16 Shiny guides. The [source repository](https://github.com/CTTIR/tutorials) lists the licences.
 
 ## Where to start
 
 - [Compare R packages](https://cttir.github.io/tutorials/methods.html#comparisons) for the same statistical question.
 - [Follow a project through 12 workflows](https://cttir.github.io/tutorials/workflows.html) with 73 runnable steps.
+- [Allocate sixteen observations](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-boschloo-plotdata-allocation.html) and see why a balanced split can miss the highest power in an exact test.
+- [Inspect a voxel surface](https://cttir.github.io/tutorials/tutorials/dicom-imaging/sonographr-surface-mesh.html) by comparing threshold levels, exposed faces and triangle counts.
+- [Replay a walking sequence](https://cttir.github.io/tutorials/tutorials/research-tools/gaitr-gait-animate.html) and check how frame rate affects the measured peak.
 - [Select observations across linked charts](https://cttir.github.io/tutorials/tutorials/visualisation/linked-brushing.html) and inspect the corresponding rows.
 - [Check an annotated chart](https://cttir.github.io/tutorials/tutorials/visualisation/infereportr-statcompare.html) against its adjusted probabilities.
 - [Calculate a mean from image tiles](https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-map-windows.html) and see how smaller border tiles affect it.
