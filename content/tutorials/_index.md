@@ -3,7 +3,7 @@ title = "Tutorials"
 description = "Explore 23 areas of R, from statistical foundations to spectral and spatial imaging."
 +++
 
-Browse [1,801 R tutorials in 23 topic areas](https://cttir.github.io/tutorials/overview.html). For each worked example, the R script and data are provided alongside the results table and figure. The collection also includes [30 decision guides](https://cttir.github.io/tutorials/decision-tree/) and 16 Shiny guides. The [source repository](https://github.com/CTTIR/tutorials) lists the licences.
+Browse [1,886 R tutorials in 23 topic areas](https://cttir.github.io/tutorials/overview.html). For each worked example, the R script and data are provided alongside the results table and figure. The collection also includes [30 decision guides](https://cttir.github.io/tutorials/decision-tree/) and 16 Shiny guides. The [source repository](https://github.com/CTTIR/tutorials) lists the licences.
 
 ## Where to start
 
@@ -12,6 +12,10 @@ Browse [1,801 R tutorials in 23 topic areas](https://cttir.github.io/tutorials/o
 - [Allocate sixteen observations](https://cttir.github.io/tutorials/tutorials/sample-size/inferguidr-boschloo-plotdata-allocation.html) and examine why a balanced allocation may fall short of the highest power attainable in an exact test.
 - [Inspect a voxel surface](https://cttir.github.io/tutorials/tutorials/dicom-imaging/sonographr-surface-mesh.html) by comparing threshold levels, exposed faces and triangle counts.
 - [Replay a walking sequence](https://cttir.github.io/tutorials/tutorials/research-tools/gaitr-gait-animate.html) and assess the effect of the frame rate on the measured peak.
+- [Watch two simulated points blink](https://cttir.github.io/tutorials/tutorials/spatial-imaging/mssrscopr-mssr-stack.html) and verify that reversing the frame order preserves the reconstructed images.
+- [Connect points by distance](https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-spatialnetworkplot.html) and find when the last isolated group joins the network.
+- [Test a three-dimensional alignment](https://cttir.github.io/tutorials/tutorials/dicom-imaging/fracimagr-register-rigid-icp.html) against the known rotation of a point cloud.
+- [Build a synthetic comparison](https://cttir.github.io/tutorials/tutorials/meta-analysis/scimapr-sm-synth.html) and check how closely it follows a series before a chosen date.
 - [Select observations across linked charts](https://cttir.github.io/tutorials/tutorials/visualisation/linked-brushing.html) and inspect the corresponding rows.
 - [Check an annotated chart](https://cttir.github.io/tutorials/tutorials/visualisation/infereportr-statcompare.html) against its adjusted probabilities.
 - [Calculate a mean from image tiles](https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-map-windows.html) and assess how the smaller tiles at the border affect the mean.
