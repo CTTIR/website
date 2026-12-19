@@ -1,9 +1,9 @@
 +++
 title = "Courses"
-description = "Courses from CTTIR: biostatistics in R, clinical data science and game theory"
+description = "Courses from CTTIR: biostatistics in R, clinical data science, responsible data use and game theory"
 +++
 
-The courses progress from first principles to advanced applications. The course materials are available from [CTTIR/courses](https://github.com/CTTIR/courses), [CTTIR/clinical-data-science-in-r-course](https://github.com/CTTIR/clinical-data-science-in-r-course) and [CTTIR/equilibria](https://github.com/CTTIR/equilibria). Content and code licences are stated alongside each resource and in its repository.
+The courses progress from first principles to advanced applications. The course materials are available from [CTTIR/courses](https://github.com/CTTIR/courses), [CTTIR/clinical-data-science-in-r-course](https://github.com/CTTIR/clinical-data-science-in-r-course), [CTTIR/data-algorithms-responsibility](https://github.com/CTTIR/data-algorithms-responsibility) and [CTTIR/equilibria](https://github.com/CTTIR/equilibria). Content and code licences are stated alongside each resource and in its repository.
 
 ## R Courses
 
@@ -45,6 +45,12 @@ The [ten-course programme](https://cttir.github.io/courses/) comprises 115 labs 
 [Clinical Data Science](https://cttir.github.io/clinical-data-science-in-r-course/) comprises eight workshops on clinical AI and translational trauma research. The workshops cover diagnostic accuracy, grouped validation, longitudinal and mechanistic models, simulation, regulation, data protection and incident response. Each includes an R lab with synthetic data. The sequence follows the four stages of the first four statistics courses above.
 
 Source: [CTTIR/clinical-data-science-in-r-course](https://github.com/CTTIR/clinical-data-science-in-r-course). Course text, tables and figures are licensed under CC BY 4.0; code is MIT-licensed.
+
+## Data, Algorithms, Responsibility
+
+What happens when a pulse oximeter gives a reassuring reading and a patient needs urgent care? In [ten workshops on responsible data science in medicine](https://cttir.github.io/data-algorithms-responsibility/), students follow a simulated case from the sensor to the clinical decision. They use R to examine measurement error, consent, fairness and the effects of changing a decision threshold.
+
+[Browse the workshops and exercises](https://cttir.github.io/data-algorithms-responsibility/overview.html) or [read the syllabus](https://cttir.github.io/data-algorithms-responsibility/syllabus.html).
 
 ## Game Theory in R
 
